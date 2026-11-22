@@ -26,16 +26,20 @@ var commentRoute = require("./routes/comment");
 var flash = require("connect-flash");
 const helmet = require("helmet");
 
-// const onlineData = process.env.DATABASE;
-// const offlineData = "mongodb://localhost/Product"
-// const connectDB = onlineData || offlineData;
-// mongoose.connect(connectDB);
+const offlineData = "mongodb://localhost:27017/Product";
+const onlineData = process.env.DATABASE;
 
-// mongoose.connect("mongodb://localhost/Product");
-// const onlineData = process.env.DATABASE;
-// const offlineData = "mongodb://localhost/Product"
+const connectDB = onlineData || offlineData;
 
-mongoose.connect(process.env.DATABASE);
+mongoose.connect(connectDB)
+    .then(() => {
+        console.log("MongoDB connected successfully!");
+    })
+    .catch((err) => {
+        console.log("Database connection error:", err);
+    });
+
+// mongoose.connect(process.env.DATABASE || offlineData);
 // mongoose.connect("mongodb://localhost/Product");
 
 app.use(bodyParser.urlencoded({ extended: true }));
