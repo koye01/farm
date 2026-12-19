@@ -1,198 +1,854 @@
-body {
-    text-align: center;
-    background-color: black;
-    /* background-color: rgb(207, 183, 183); */
-    /* background-image: url("/pics/chicks.jpg"); */
-    color: whitesmoke;
-    margin: 0px;
+
+/* =========================================
+   FARMGATE NIGERIA - MODERN LANDING PAGE
+========================================= */
+
+:root {
+    --primary: #176b3a;
+    --primary-dark: #104c2a;
+    --secondary: #8bc34a;
+    --accent: #f4a62a;
+    --background: #f5f8f5;
+    --white: #ffffff;
+    --text: #26352b;
+    --muted: #6b786e;
+    --border: #e1e9e2;
+    --shadow: 0 5px 20px rgba(20, 60, 35, 0.09);
 }
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    text-align: center;
+}
+
 a {
-    color: black;
+    color: var(--primary);
     text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary);
+}
+
+img {
+    max-width: 100%;
+    object-fit: cover;
 }
 
 li {
     list-style: none;
 }
-li a {
-    color: white;
+
+h1, h2, h3, h4 {
+    line-height: 1.3;
 }
-.headings li{
-    list-style-type: decimal;
-}
-ol li{
-    list-style-type: decimal;
-}
+
+/* =========================================
+   MAIN COVER
+========================================= */
 
 .cover {
-    width: 80%;
-    height: auto;
-    margin: 20px auto;
-    padding: 5px 5px;
-    border: thin solid rgb(28, 29, 27);
-    box-shadow: 5px 5px 20px white;
-    margin-top: 10vh;
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
-.headings{
-    background-image: url("/pics/banana.jpg");
-    background-position-x: center ;
-    background-color: rgb(226, 223, 233);
-    /* background-color: rgb(116, 110, 110); */
-    border-radius: 4px;
-    padding: 5px;
-    color: black;
+
+/* =========================================
+   INTRODUCTION / HEADINGS
+========================================= */
+
+.headings {
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.91),
+            rgba(255,255,255,0.94)
+        ),
+        url("/pics/banana.jpg") center/cover no-repeat;
+
+    padding: 35px 25px;
+    border-radius: 14px;
+    color: var(--text);
 }
-.headings h1{
-    color: black;
+
+.headings h1 {
+    color: var(--primary-dark);
+    font-size: clamp(25px, 4vw, 40px);
+    font-weight: 800;
+    margin-bottom: 20px;
 }
-h3{
-    /* width: 50%; */
-    text-align: center;
+
+.headings p {
+    max-width: 900px;
+    margin: 15px auto;
+    color: #45564a;
+    font-size: 16px;
+}
+
+.headings h3 {
+    background: var(--primary);
     color: white;
-    margin: 0px auto;
-    padding: 5px 8px;
-    /* border-radius: 20%; */
-    background-color: black;
-    /* border: thin solid white; */
-}
-input {
-    color: rgb(243, 111, 111);
-    height: 40px;
-    width: 70%;
-}
-button{
-    height: 40px;
-    width: 55px;
-}
-.productUser {
-    /* color: white; */
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
     margin-top: 20px;
 }
-ul {
-    background-position: center;
-    padding: 15px 0px;
-    margin: 0 10px;
-    text-align: center;
+
+.headings h4 {
+    color: var(--primary);
+    font-size: 22px;
 }
+
+.headings ol {
+    max-width: 650px;
+    margin: auto;
+    padding-left: 30px;
+    text-align: left;
+}
+
+.headings ol li {
+    list-style: decimal;
+    padding: 5px;
+}
+
+/* =========================================
+   SEARCH SECTION
+========================================= */
+
+.productUser {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 10px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.productUser form {
+    display: flex;
+    width: 45%;
+    max-width: 450px;
+    min-width: 260px;
+}
+
+input {
+    height: 45px;
+    width: 100%;
+    padding: 0 15px;
+    border: 1px solid #ccd8ce;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+    font-size: 15px;
+    color: var(--text);
+    background: white;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23,107,58,0.1);
+}
+
+button {
+    height: 45px;
+    min-width: 85px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+/* =========================================
+   LOGIN STATUS
+========================================= */
+
+.success {
+    width: fit-content;
+    max-width: 95%;
+    margin: 10px auto;
+    padding: 8px 20px;
+    color: var(--primary-dark);
+    background: #e4f5e8;
+    border: 1px solid #b9dfc1;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.error {
+    width: 70%;
+    margin: 10px auto;
+    padding: 10px;
+    background: #ffe6e6;
+    color: #c62828;
+    border: 1px solid #e9a2a2;
+    border-radius: 8px;
+}
+
+/* =========================================
+   WELCOME / HERO SECTION
+========================================= */
+
+/* =====================================
+   FARMGATE MAIN SEARCH EXPERIENCE
+===================================== */
+
+.farmgate-search {
+    width: 100%;
+    padding: 45px 20px;
+    background: linear-gradient(
+        135deg,
+        #eaf5ed,
+        #ffffff,
+        #e4f1e6
+    );
+    border-bottom: 1px solid #dce9df;
+}
+
+.search-brand h2 {
+    color: #176b3a;
+    font-size: 27px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.search-brand p {
+    color: #758579;
+    margin: 0 0 25px;
+    font-size: 13px;
+}
+
+.farmgate-search > h1 {
+    color: #153e27;
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    margin: 15px auto;
+}
+
+.search-description {
+    color: #637469;
+    max-width: 650px;
+    margin: 10px auto 25px;
+    font-size: 15px;
+}
+
+/* MAIN SEARCH FORM */
+
+.main-search {
+    display: flex;
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 7px;
+    background: white;
+    border: 1px solid #d6e4d9;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(20, 70, 35, 0.12);
+}
+
+.main-search input {
+    flex: 1;
+    width: 100%;
+    height: 55px;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    color: #26352b;
+    font-size: 15px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.main-search button {
+    min-width: 150px;
+    height: 55px;
+    border-radius: 8px;
+    background: #176b3a;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.main-search button:hover {
+    background: #104c2a;
+}
+
+/* SEARCH SUGGESTIONS */
+
+.search-suggestions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+.search-suggestions span {
+    color: #66766a;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.search-suggestions a {
+    padding: 5px 12px;
+    background: white;
+    border: 1px solid #d9e7dc;
+    border-radius: 20px;
+    color: #176b3a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.search-suggestions a:hover {
+    background: #176b3a;
+    color: white;
+}
+
+/* SECONDARY USER SEARCH */
+
+.user-search {
+    margin: 25px auto 0;
+}
+
+.user-search form {
+    display: flex;
+    justify-content: center;
+    max-width: 550px;
+    margin: auto;
+}
+
+.user-search input {
+    flex: 1;
+    width: 100%;
+    height: 42px;
+    border-radius: 7px 0 0 7px;
+    background: white;
+    border: 1px solid #d5e0d7;
+}
+
+.user-search button {
+    height: 42px;
+    border-radius: 0 7px 7px 0;
+    background: #344d3b;
+}
+
+/* =====================================
+   WELCOME HERO SECTION
+===================================== */
 
 .rectangle {
-    width: 75%;
+    width: 92%;
+    max-width: 1200px;
+    min-height: 390px;
     margin: 30px auto;
-    padding: 0px 0px;
-    height: 25%;
-    text-align: center;
-    position: relative;
-    z-index: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.13);
 }
-.welcome a {
-    color: white;
-    margin: 0px 0px;
-    padding: 5px 8px;
-    border-radius: 20%;
-    background-color: black;
-    animation: callback;
-}
+
 .welcome {
-    border: thin solid white;
-    background-image: url("/pics/kitten.jpg");
-    height: 100%;
     width: 100%;
-    margin: 0px 0px;
-    padding: 0px 0px;
-    animation: frontPageAnimation;
-    animation-duration: 5s;
-    position: absolute;
+    min-height: 390px;
+    padding: 55px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 47, 24, 0.86),
+            rgba(8, 47, 24, 0.45)
+        ),
+        url("/pics/kitten.jpg") center/cover no-repeat;
 }
-.welcome h2{
+
+.welcome-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.welcome-label {
+    display: inline-block;
+    color: #d8f3a8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome h2 {
     color: white;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.welcome-content p {
+    color: white;
+    font-size: 17px;
+    max-width: 600px;
+    margin: 15px auto 25px;
+}
+
+.welcome-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.welcome-actions a {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.register-btn {
+    background: #8bc34a;
+    color: #173b20 !important;
+}
+
+.login-btn {
+    background: white;
+    color: #176b3a !important;
+}
+
+.welcome-actions a:hover {
+    transform: translateY(-4px);
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width: 600px) {
+
+    .farmgate-search {
+        padding: 30px 12px;
+    }
+
+    .farmgate-search > h1 {
+        font-size: 25px;
+    }
+
+    .main-search {
+        flex-direction: column;
+        padding: 8px;
+        width: 100%;
+    }
+
+    .main-search input {
+        height: 48px;
+        font-size: 13px;
+    }
+
+    .main-search button {
+        width: 100%;
+        height: 45px;
+    }
+
+    .search-suggestions {
+        gap: 7px;
+    }
+
+    .user-search form {
+        width: 100%;
+    }
+
+    .rectangle,
+    .welcome {
+        min-height: 320px;
+    }
+
+    .welcome {
+        padding: 30px 15px;
+    }
+
+    .welcome-content p {
+        font-size: 14px;
+    }
+
+}
+
+
+
+
+
+.rectangle {
+    width: 92%;
+    max-width: 1100px;
+    min-height: 350px;
+    margin: 30px auto;
     position: relative;
-    opacity: 1;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
 }
-.frontline li {
-    text-align: center;
-    margin: 0px auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-bottom: thin solid black;
-    box-shadow: 5px 5px 5px;
-}
-/* .frontline h1{
-    color: whitesmoke;
-} */
-.frontline h1:hover{
-    /* border: thin solid green; */
-    color: rgb(197, 240, 6);
-}
-.success{
-    margin: 2px auto;
-    height: 30px;
-    width: 70%;
-    color: white;
-    border-color: thin solid white;
-}
-.error{
-    margin: 2px auto;
-    height: 30px;
-    width: 70%;
-    background-color: red;
-    color: white;
-    border: white;
-}
-/* .featuredCover{
 
-} */
-.featured {
-    text-align: center;
-    width: 50%;
-    color: rgb(228, 223, 223);
-    display: inline;
-}
-.featuredFr{
-    display: inline-block;
-    margin: 4px auto;
-    width: 200px;
-    border: thin solid white;
-}
-.featured h3 {
-    width: 50%;
-    color: red;
-    border-bottom: 5px solid red;
-}
-.featuredFr a{
-    color: white;
-}
-.faqContainer{
-    margin: 3px 3px;
-    text-align: center;
+.welcome {
+    min-height: 350px;
     width: 100%;
+    padding: 65px 20px;
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(9, 52, 27, 0.65),
+            rgba(9, 52, 27, 0.72)
+        ),
+        url("/pics/kitten.jpg") center/cover no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: frontPageAnimation 5s ease;
 }
-.faq{
-    width: 150px;
+
+.welcome h2 {
+    color: white;
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: 800;
+    text-shadow: 2px 3px 8px black;
+}
+
+.welcome p {
+    margin: 8px;
+}
+
+.welcome a {
     display: inline-block;
-    margin-bottom: 20px;
-    border: thin solid blue;
+    padding: 11px 25px;
+    background: var(--accent);
+    color: #172719;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s ease;
 }
-.faq a{
+
+.welcome a:hover {
+    background: white;
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   AGRICULTURAL CATEGORIES
+========================================= */
+
+.cover > h2 {
+    color: var(--primary-dark);
+    margin-top: 40px;
+    font-size: 26px;
+}
+
+.cover > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    padding: 15px 0;
+    margin: 0;
+    text-align: left;
+}
+
+.cover > ul li {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.cover > ul li:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary);
+    box-shadow: 0 10px 25px rgba(20,60,35,0.14);
+}
+
+.frontline {
+    display: block;
+    height: 100%;
+    padding: 18px;
+    color: var(--text);
+}
+
+.frontline h3 {
+    color: var(--primary);
+    background: #edf7ef;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 18px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.frontline p {
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+.frontline:hover h3 {
+    background: var(--primary);
     color: white;
 }
 
+/* Hide old horizontal separators */
+.cover > ul hr {
+    display: none;
+}
+
+/* =========================================
+   FEATURED PRODUCTS
+========================================= */
+
+.featured {
+    width: 94%;
+    max-width: 1200px;
+    margin: 45px auto;
+    display: block;
+    color: var(--text);
+}
+
+.featured > h3 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+}
+
+.featuredFr {
+    width: 220px;
+    display: inline-block;
+    vertical-align: top;
+    margin: 10px;
+    padding: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.featuredFr:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+}
+
+.featuredFr img {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.featuredFr a {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.featuredFr p {
+    margin: 7px 0;
+}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+body > ol {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px 30px;
+    text-align: left;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+body > ol li {
+    list-style: decimal;
+    padding: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =========================================
+   FAQ AND OTHER LINKS
+========================================= */
+
+.faqContainer {
+    width: 95%;
+    margin: 35px auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.faq {
+    min-width: 140px;
+    padding: 15px 25px;
+    background: var(--primary);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.faq:hover {
+    background: var(--primary-dark);
+    transform: translateY(-4px);
+}
+
+.faq a {
+    color: white;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes frontPageAnimation {
-    0% {
+    from {
         opacity: 0;
+        transform: translateY(15px);
     }
-    25% {
-        border: 10px solid white;
-    }
-    
-    75%{
-        border-radius: 50%;
-    }
-    100% {
-        background-image: url("/pics/insect.jpg");
-        border: thin solid white;
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .cover {
+        width: 96%;
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .headings {
+        padding: 25px 12px;
+    }
+
+    .headings h1 {
+        font-size: 25px;
+    }
+
+    .headings p {
+        font-size: 14px;
+        text-align: justify;
+    }
+
+    .productUser {
+        flex-direction: column;
+    }
+
+    .productUser form {
+        width: 95%;
+        min-width: unset;
+        max-width: 500px;
+    }
+
+    .rectangle,
+    .welcome {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    .welcome {
+        padding: 35px 12px;
+    }
+
+    .welcome h2 {
+        font-size: 28px;
+    }
+
+    .cover > ul {
+        grid-template-columns: 1fr;
+    }
+
+    .featuredFr {
+        width: 45%;
+        min-width: 145px;
+        margin: 5px;
+    }
+
+    .featuredFr img {
+        height: 130px;
+    }
+
+    body > ol {
+        width: 90%;
+    }
+
+    .faqContainer {
+        gap: 10px;
+    }
+
+    .faq {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .featuredFr {
+        width: 90%;
+    }
+
+    .featuredFr img {
+        height: 180px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+}
+
 
 
 /* .frontline {

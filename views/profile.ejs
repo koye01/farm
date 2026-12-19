@@ -24,162 +24,336 @@
   }
 %>
 
+
+
+
 <%- include("./partials/header", { schema }) %>
+<link rel="stylesheet" href="/stylesheet/profile.css">
+
+<%
+    const isOwnProfile = currentUser && user.username === currentUser.username;
+
+    const isFollowing = currentUser && unique.some(
+        follower => follower.username === currentUser.username
+    );
+%>
+
+<div class="profile-body">
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-hero">
+
+        <div class="profile-cover"></div>
+
+        <div class="profile-identity">
+
+            <div class="profile-avatar">
+                <% if (user.image && user.image.length > 0) { %>
+                    <img src="<%= user.image[0].url %>"
+                         alt="<%= user.username %>'s profile picture">
+                <% } else { %>
+                    <div class="avatar-placeholder">
+                        <%= user.username.charAt(0).toUpperCase() %>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="profile-heading">
+                <h1><%= user.username %></h1>
+                <p class="profile-subtitle">Farmgate Community Member</p>
+            </div>
+
+        </div>
+
+        <!-- FOLLOWER STATISTICS -->
+        <div class="profile-stats">
+
+            <a href="/user/<%= user.id %>/followers">
+                <strong><%= user.followers.length %></strong>
+                <span>Followers</span>
+            </a>
+
+            <a href="/user/<%= user.id %>/following">
+                <strong><%= user.following.length %></strong>
+                <span>Following</span>
+            </a>
+
+        </div>
+
+        <!-- PROFILE ACTIONS -->
+        <div class="profile-actions">
+
+            <% if (isOwnProfile) { %>
+
+                <a href="<%= user._id %>/edit" class="profile-btn edit-btn">
+                    Edit Profile
+                </a>
+
+            <% } else if (currentUser && isFollowing) { %>
+
+                <a href="/unfollow/<%= user.id %>"
+                   class="profile-btn unfollow-btn">
+                    Unfollow
+                </a>
+
+                <a href="/chat/<%= user._id %>" class="profile-btn message-btn">
+                    💬 Message
+                </a>
+
+            <% } else { %>
+
+                <a href="/follow/<%= user.id %>"
+                   class="profile-btn follow-btn">
+                    + Follow
+                </a>
+
+                <% if (currentUser) { %>
+                    <a href="/chat/<%= user._id %>"
+                       class="profile-btn message-btn">
+                        💬 Message
+                    </a>
+                <% } %>
+
+            <% } %>
+
+        </div>
+
+    </section>
 
 
+    <!-- ABOUT PROFILE -->
+    <section class="profile-card">
 
+        <div class="section-heading">
+            <h2>About <%= user.username %></h2>
+        </div>
 
-    <div class="profile-body">
-        <h1>Welcome to <%= user.username %>'s page </h1>
-    
-        <div>
-            <% for(var checkFollower of unique){ %>
-                <% if(currentUser && checkFollower.username == currentUser.username){ %>
-                    <a disabled="disabled">already following <%= user.username %></a>
-                    <p id="danger">
-                        <a href="/unfollow/<%= user.id %>"><button class="delete-button">Unfollow <%= user.username %></button></a>
-                    </p>
+        <div class="profile-details">
+
+            <% if (currentUser) { %>
+                <% if (user.fullname) { %>
+                    <div class="detail-item">
+                        <span>Full name</span>
+                        <strong><%= user.fullname %></strong>
+                    </div>
                 <% } %>
             <% } %>
-        </div>
-        <p>
-            <% if(currentUser && user.username == currentUser.username){ %>
-                <a disabled="disabled"><button disabled class="edit-button">Follow <%= user.username %></button></a>
-                <div class="follow-info">
-                    <button id="listfollowers"><a href="/user/<%=user.id%>/followers"> <%= user.followers.length %> followers</a></button>
-                    <button id="listfollowing"><a href="/user/<%=user.id%>/following"> following <%= user.following.length %></a></button>
-                </div>
-            <% } else if(!currentUser) { %>
-                <a href="/follow/<%= user.id %>"><button class="edit-button">Follow <%= user.username %></button></a>
-                <div class="follow-info">
-                    
-                    <button id="listfollowers"><a href="/user/<%=user.id%>/followers"> <%= user.followers.length %> followers</a></button>
-                    <button id="listfollowing"><a href="/user/<%=user.id%>/following"> following <%= user.following.length %></a></button>
-                </div>
-            <% } else if(currentUser && unique.username != currentUser.username && user.username != currentUser.username){ %>
-                <a href="/follow/<%= user.id %>"><button class="edit-button">Follow <%= user.username %></button></a>
-                <div class="follow-info">
-                    <button id="listfollowers"><a href="/user/<%=user.id%>/followers"> <%= user.followers.length %> followers</a></button>
-                    <button id="listfollowing"><a href="/user/<%=user.id%>/following"> following <%= user.following.length %></a></button>
-                </div>
-            <% } %> 
-        </p>
-    
-        <% if (currentUser && user.username == currentUser.username) { %>
-            chat
-        <% }else if(currentUser){%>
-            <p><a href="/chat/<%= user._id %>">💬 Message <%= user.username %></a></p>
-        <%} %>
-        
-        
-    
-        
 
-        <div class="profilePicture">
-            <img src="<%= user.image[0].url %>" alt="<%= user.username %>'s picture">
-            <h3><i>Profile Picture</i></h3>
-        </div>
-    
-        <div class="profile-info">
-            <%if(currentUser && user.username === currentUser.username ){%>
-            <div>
-                <button class="edit-profile"> 
-                    <a href="<%= user._id %>/edit">Edit Profile</a>
-                </button>
+            <% if (user.phone) { %>
+                <div class="detail-item">
+                    <span>Phone number</span>
+                    <strong><%= user.phone %></strong>
+                </div>
+            <% } %>
+
+            <% if (user.email) { %>
+                <div class="detail-item">
+                    <span>Email address</span>
+                    <strong><%= user.email %></strong>
+                </div>
+            <% } %>
+
+            <div class="detail-item description-item">
+                <span>About me</span>
+                <p><%= user.description || "This user has not added a description yet." %></p>
             </div>
-            <%}%>
-            
-            <div class="profile-details">
-                <h3><%= user.username %>'s page </h3><hr>
-                <p>Phone number: <%= user.phone %></p>
-                <p>Email: <%= user.email %></p>
-                <%if(currentUser){%>
-                    <p>Full name: <%= user.fullname %></p>
-                <%}%>
-                
-                <p>Brief description: <%= user.description %></p>
-            </div>
+
         </div>
 
-       
-        <div class="profile">
-            <h3>previous reviews</h3>
-            <% if (user.reviews.length === 0) { %>
-                <p>No reviews for this user yet.</p>
-            <% } else { %>
+    </section>
+
+
+    <!-- USER REVIEWS -->
+    <section class="profile-card">
+
+        <div class="section-heading">
+            <h2>Customer Reviews</h2>
+            <span class="section-count">
+                <%= user.reviews.length %> reviews
+            </span>
+        </div>
+
+        <% if (user.reviews.length === 0) { %>
+
+            <div class="empty-state">
+                <span class="empty-icon">⭐</span>
+                <h3>No reviews yet</h3>
+                <p>Be the first person to review this user.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="reviews-list">
+
                 <% user.reviews.forEach(review => { %>
+
                     <div class="review-item">
 
-                        <strong><%= review.author.username %></strong>
-                        
-                        <div class="review-stars">
-                            <% for (let i = 1; i <= 5; i++) { %>
-                                <% if (i <= review.rating) { %>
-                                    <span class="star">★</span>
-                                <% } else { %>
-                                    <span class="star inactive">☆</span>
+                        <div class="review-top">
+
+                            <strong>
+                                <%= review.author.username %>
+                            </strong>
+
+                            <div class="review-stars">
+
+                                <% for (let i = 1; i <= 5; i++) { %>
+
+                                    <% if (i <= review.rating) { %>
+                                        <span class="star">★</span>
+                                    <% } else { %>
+                                        <span class="star inactive">☆</span>
+                                    <% } %>
+
                                 <% } %>
-                            <% } %>
+
+                            </div>
+
                         </div>
 
-                        <p><%= review.message %></p>
+                        <p class="review-message">
+                            <%= review.message %>
+                        </p>
 
                     </div>
+
                 <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- REVIEW FORM -->
+    <% if (!isOwnProfile) { %>
+
+        <section class="profile-card review-form-card">
+
+            <div class="section-heading">
+                <h2>Write a Review</h2>
+            </div>
+
+            <p class="form-description">
+                Share your experience with <%= user.username %>.
+            </p>
+
+            <form action="/user/<%= user._id %>/reviews" method="POST">
+
+                <label for="review-message">Your review</label>
+
+                <textarea
+                    id="review-message"
+                    name="review[message]"
+                    rows="5"
+                    placeholder="Write about your experience..."
+                    required></textarea>
+
+                <label for="review-rating">Your rating</label>
+
+                <select id="review-rating"
+                        name="review[rating]"
+                        required>
+
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★☆ - Very Good</option>
+                    <option value="3">★★★☆☆ - Good</option>
+                    <option value="2">★★☆☆☆ - Fair</option>
+                    <option value="1">★☆☆☆☆ - Poor</option>
+
+                </select>
+
+                <button type="submit" class="submit-review">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </section>
+
+    <% } %>
+
+
+    <!-- USER PRODUCTS AND POSTS -->
+    <section class="user-posts">
+
+        <div class="section-heading">
+            <h2>Products & Posts</h2>
+        </div>
+
+        <div class="profile-products">
+
+            <% let approvedCount = 0; %>
+
+            <% product.forEach(function(pro) { %>
+
+                <% if (pro.author.username === user.username) { %>
+
+                    <% if (pro.adminpost === true) { %>
+
+                        <% approvedCount++; %>
+
+                        <div class="profile-product-card">
+
+                            <div class="product-image">
+                                <% if (pro.image && pro.image.length > 0) { %>
+                                    <img src="<%= pro.image[0].url %>"
+                                         alt="<%= pro.name %>">
+                                <% } %>
+                            </div>
+
+                            <div class="product-card-content">
+
+                                <span class="product-status">
+                                    Published
+                                </span>
+
+                                <h3><%= pro.name %></h3>
+
+                                <p>
+                                    <%= (pro.description || "").substring(0, 110) %>
+                                    <% if ((pro.description || "").length > 110) { %>
+                                        ...
+                                    <% } %>
+                                </p>
+
+                                <a href="/<%= pro.category %>/<%= pro._id %>"
+                                   class="view-product">
+                                    View Details →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    <% } else if (pro.adminpost === false) { %>
+
+                        <div class="pending-post">
+                            <span>⏳</span>
+                            <div>
+                                <strong><%= pro.name %></strong>
+                                <p>Your post is awaiting admin approval.</p>
+                            </div>
+                        </div>
+
+                    <% } %>
+
+                <% } %>
+
+            <% }) %>
+
+            <% if (approvedCount === 0) { %>
+                <div class="empty-state">
+                    <h3>No published products or posts</h3>
+                    <p>This user has not published any products yet.</p>
+                </div>
             <% } %>
 
         </div>
-            
 
+    </section>
 
-<% if(currentUser && user.username == currentUser.username){%>
-    <div class="profile">
-        <h3>Review form here</h3>
-    </div>
-    
-<%} else{%>
-    <form action="/user/<%=user._id%>/reviews" method="POST">
-    <div class="profile">
-        <h3>review <%=user.username%></h3>
-        <textarea name = "review[message]" rows="4" placeholder="write about your experience"></textarea><br>
-        <h3>rate <%=user.username%></h3>
-        <select name="review[rating]" required>
-            <option value="5">★★★★★</option>
-            <option value="4">★★★★☆</option>
-            <option value="3">★★★☆☆</option>
-            <option value="2">★★☆☆☆</option>
-            <option value="1">★☆☆☆☆</option>
-        </select>
-        <button>submit</button>
-    </div>
-    </form>
-<%}%>
-        <div class="profile-bottom">
-            <% product.forEach(function(pro){ %>
-                <% if(pro.adminpost === true){ %>
-                    <% if(user.username === pro.author.username){ %>
-                        <div class="profile">
-                            <h3>
-                                <% if(pro.category == "Agricultural talk"){ %>
-                                    matters arising on<%= pro.name %>
-                                <% } else { %>
-                                    <%= pro.name %> for sales
-                                <% } %>
-                            </h3>
-                            <img src="<%= pro.image[0].url %>" alt="<%= pro.name %>">
-                            <div class="descLink">
-                                <p><%= pro.description.substring(0, 100)+ "..." %></p>
-                                <h3><a href="/<%=pro.category%>/<%= pro._id %>">Click to view more</a></h3>
-                            </div>
-                        </div>
-                    <% } %>
-                <% } else if(pro.adminpost === false && user.username === pro.author.username){ %>
-                    <div class="profile">
-                        <h3>Your <%= pro.name %>'s post is under review</h3>
-                    </div>
-                <% } %>
-            <% }) %>
-        </div>
-    </div>
-    
-    <%- include("./partials/footer") %>
+</div>
+
+<%- include("./partials/footer") %>

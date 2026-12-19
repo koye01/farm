@@ -1,0 +1,560 @@
+/* =========================================
+   MODERN FARMGATE USER PROFILE
+========================================= */
+
+.profile-body {
+    width: 94%;
+    max-width: 1050px;
+    margin: 25px auto 50px;
+    text-align: left;
+    color: #26332b;
+    font-family: Arial, sans-serif;
+}
+
+/* PROFILE HERO */
+
+.profile-hero {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-cover {
+    height: 145px;
+    background:
+        linear-gradient(120deg, rgba(8, 70, 36, .95),
+        rgba(38, 128, 67, .75)),
+        url("/pics/chicks.jpg") center/cover;
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 30px;
+    margin-top: -55px;
+}
+
+.profile-avatar {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    border: 5px solid white;
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-placeholder {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #176b3a;
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.profile-heading {
+    padding-top: 45px;
+}
+
+.profile-heading h1 {
+    margin: 0;
+    font-size: 27px;
+    color: #173c27;
+}
+
+.profile-subtitle {
+    color: #777;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+/* PROFILE STATISTICS */
+
+.profile-stats {
+    display: flex;
+    gap: 35px;
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-stats a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: #555;
+    gap: 4px;
+}
+
+.profile-stats strong {
+    font-size: 21px;
+    color: #176b3a;
+}
+
+.profile-stats span {
+    font-size: 13px;
+}
+
+/* PROFILE BUTTONS */
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    padding: 18px 30px;
+    flex-wrap: wrap;
+}
+
+.profile-btn {
+    display: inline-block;
+    padding: 11px 23px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.follow-btn,
+.edit-btn {
+    background: #176b3a;
+    color: white;
+}
+
+.follow-btn:hover,
+.edit-btn:hover {
+    background: #0d4d28;
+    transform: translateY(-2px);
+}
+
+.unfollow-btn {
+    background: #fff0f0;
+    color: #d32f2f;
+    border: 1px solid #efbcbc;
+}
+
+.message-btn {
+    background: #edf4ff;
+    color: #2459a6;
+    border: 1px solid #d6e3f8;
+}
+
+.message-btn:hover {
+    background: #dceaff;
+}
+
+
+
+/* GENERAL PROFILE CARDS */
+
+.profile-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 13px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #176b3a;
+    font-size: 20px;
+    margin: 0;
+}
+
+.section-count {
+    font-size: 13px;
+    color: #777;
+}
+
+/* PROFILE INFORMATION */
+
+.profile-details {
+    padding: 0;
+}
+
+.detail-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item span {
+    display: block;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.detail-item strong {
+    font-size: 15px;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.description-item p {
+    line-height: 1.7;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+/* REVIEWS */
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.review-item {
+    background: #f9fbf9;
+    border: 1px solid #edf0ed;
+    border-radius: 10px;
+    padding: 17px;
+    margin: 0;
+    text-align: left;
+    transition: .2s ease;
+}
+
+.review-item:hover {
+    border-color: #b5d6bf;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.review-top strong {
+    color: #244b32;
+    font-size: 15px;
+}
+
+.review-stars {
+    margin: 5px 0;
+}
+
+.review-stars .star {
+    color: #f4b400;
+    font-size: 19px;
+}
+
+.review-stars .inactive {
+    color: #d6d6d6;
+}
+
+.review-message {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* REVIEW FORM */
+
+.review-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.review-form-card label {
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+    color: #344a3a;
+}
+
+.review-form-card textarea,
+.review-form-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d9dfda;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #fafafa;
+    font-family: inherit;
+}
+
+.review-form-card textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.review-form-card textarea:focus,
+.review-form-card select:focus {
+    outline: none;
+    border-color: #23834a;
+    background: white;
+}
+
+.submit-review {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #176b3a;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.submit-review:hover {
+    background: #0d4d28;
+}
+
+/* USER PRODUCTS */
+
+.user-posts {
+    margin-bottom: 35px;
+}
+
+.profile-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8ece8;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    margin: 0;
+    transition: .25s ease;
+}
+
+.profile-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(0,0,0,.11);
+}
+
+.product-image {
+    width: 100%;
+    height: 210px;
+    background: #f0f2f0;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-card-content {
+    padding: 16px;
+}
+
+.product-status {
+    display: inline-block;
+    background: #e4f5e9;
+    color: #176b3a;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.product-card-content h3 {
+    color: #263b2c;
+    font-size: 17px;
+    margin: 12px 0 8px;
+}
+
+.product-card-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.view-product {
+    display: inline-block;
+    color: #176b3a;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.view-product:hover {
+    color: #0b4222;
+    text-decoration: underline;
+}
+
+/* PENDING POSTS */
+
+.pending-post {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff8e8;
+    border: 1px solid #f1dfad;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 0;
+    grid-column: 1 / -1;
+}
+
+.pending-post > span {
+    font-size: 25px;
+}
+
+.pending-post strong {
+    color: #765716;
+}
+
+.pending-post p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+    color: #888;
+}
+
+.empty-state h3 {
+    color: #444;
+    margin: 10px 0;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+.empty-icon {
+    font-size: 35px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .profile-body {
+        width: 94%;
+        margin: 15px auto 35px;
+    }
+
+    .profile-cover {
+        height: 110px;
+    }
+
+    .profile-identity {
+        padding: 0 15px;
+        gap: 12px;
+        margin-top: -42px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-width: 4px;
+    }
+
+    .avatar-placeholder {
+        font-size: 32px;
+    }
+
+    .profile-heading {
+        padding-top: 35px;
+    }
+
+    .profile-heading h1 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-subtitle {
+        font-size: 11px;
+    }
+
+    .profile-stats {
+        padding: 18px 15px;
+        gap: 25px;
+    }
+
+    .profile-actions {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .profile-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .profile-card {
+        padding: 18px 15px;
+        margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .profile-products {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 200px;
+    }
+
+    .review-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+
+    .profile-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}

@@ -72,7 +72,135 @@
 </head>
 
 
-<div class="productUser">
+<!-- FARMGATE SEARCH SECTION -->
+
+<section class="farmgate-search">
+
+    <div class="search-brand">
+        <h2>Farmgate Nigeria</h2>
+        <p>Your agricultural marketplace</p>
+    </div>
+
+    <h1>What agricultural product are you looking for?</h1>
+
+    <p class="search-description">
+        Discover fresh farm produce, livestock, farm equipment
+        and other agricultural commodities across Nigeria.
+    </p>
+
+    <!-- Main Product Search -->
+    <form action="/search" method="POST" class="main-search">
+
+        <input
+            type="text"
+            name="productSearch"
+            placeholder="Search for vegetables, livestock, grains, farm equipment..."
+            aria-label="Search agricultural products"
+            required
+        >
+
+        <button type="submit">
+            Search Products
+        </button>
+
+    </form>
+
+    <div class="search-suggestions">
+        <span>Popular searches:</span>
+
+        <a href="/vegetables">Vegetables</a>
+        <a href="/livestocks">Livestock</a>
+        <a href="/food">Feed ingredients</a>
+        <a href="/farmequips">Farm equipment</a>
+    </div>
+
+    <!-- Secondary User Search -->
+    <div class="user-search">
+        <form action="/usersearch" method="POST">
+
+            <input
+                type="text"
+                name="userSearch"
+                placeholder="Looking for a particular farmer or seller?"
+                aria-label="Search farmers and sellers"
+                required
+            >
+
+            <button type="submit">
+                Find Seller
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+
+<!-- USER LOGIN STATUS -->
+
+<% if(currentUser){ %>
+
+    <div class="success">
+        Logged in as <strong><%= currentUser.username %></strong>
+    </div>
+
+    <div class="success">
+        <%= user.length %> users online
+    </div>
+
+<% } %>
+
+
+<!-- WELCOME HERO SECTION -->
+
+<section class="rectangle">
+
+    <div class="welcome">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                CONNECTING FARMERS AND BUYERS
+            </span>
+
+            <h2>
+                Welcome to Farmgate Nigeria
+            </h2>
+
+            <p>
+                Buy and sell agricultural commodities directly
+                through a growing online marketplace.
+            </p>
+
+            <div class="welcome-actions">
+
+                <% if(!currentUser){ %>
+
+                    <a href="/register" class="register-btn">
+                        Join Farmgate
+                    </a>
+
+                    <a href="/login" class="login-btn">
+                        Login to Account
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/others" class="register-btn">
+                        Explore Marketplace
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- <div class="productUser">
         <form action="/search" method="POST">
             <input type="text" name="productSearch" placeholder="search for a product">
             <button>search</button>
@@ -101,7 +229,7 @@
             
         </div>
     </div>
-</div>
+</div> -->
 <div class="cover">
     <div class="headings">
         <h1>Your number one hub for the sales of Agricultural commodities in Nigeria</h1>
