@@ -1,4 +1,5 @@
 <%- include("../partials/header")%>
+<link rel="stylesheet" href="/stylesheet/category.css">
 <head>
     <!-- SEO Keywords -->
     <meta name="description" content="Connect with buyers nationwide and sell livestock and poultry at competitive farm-gate prices on Farmgate Nigeria. Post live goats, sheep, cattle, chickens, turkeys, eggs, and day-old chicks.">
@@ -59,89 +60,206 @@
 
 </head>
 
-<div class="category">
 
-    
-    <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-    <div class="livestock">   
-   </div>
-    
-        <h1 class="aboutHead"> Livestock</h1>
-            <div class="add-new">
-                <button><a href="/livestocks/addnew">Upload to Livestocks</a></button>
-                <p>Scroll down to see the list of available livestocks for sales</p><hr>
-            </div>
-        <h3>
-            Farmers Nationwide Invited to Post Livestock and Poultry Products for Sale at Competitive 
-            Farm Gate Prices.
-        </h3>
-        <p>
-        We invite farmers from across the country to participate in this interactive 
-        platform where you can post and sell your livestock and poultry at farm gate prices. 
-        If you're looking to sell ruminant animals like live goats, sheep, or cattle, this is the 
-        perfect place for quick and efficient transactions. Farmers dealing in live poultry, such as live 
-        turkeys, live broilers, live cockerels, and other poultry birds, are also encouraged to showcase their
-         stock. Whether you're selling spent layers or any poultry-related product, this platform is designed 
-         to connect you with potential buyers. Additionally, farmers selling poultry products such as 
-         eggs and day-old chicks are also welcome to display their offerings for interested buyers.
-        </p> 
-         <h3 class="aboutHead">Day-Old Chicks for Sale </h3>
-    <div class="category">
-    <p>
-         When posting day-old chicks for sale, make sure to clearly indicate the brand name 
-         so your buyers can easily identify your products. Popular day-old chicks brands include, 
-         but are not limited to:<br>
-        
+<main class="fg-category-page">
 
-        CHI Brand<br>
-        Zartech Brand<br>
-        Amo Brand<br>
-        Agrited Brand<br>
-        Seyyed Brand<br>
+    <!-- CATEGORY HERO -->
+    <section class="fg-category-hero">
+        <div class="fg-category-hero-content">
+            <span class="fg-eyebrow">FARMGATE MARKETPLACE</span>
 
-        This ensures that your potential clients are well-informed and can make confident purchasing 
-        decisions. Let’s connect and grow together through this valuable platform, facilitating quicker sales 
-        and access to top-quality livestock and poultry products.
-        kindly click this <a href="/pets">link</a> to explore our pet category.
-    </p>
-    </div>
+            <h1>Livestock & Poultry</h1>
 
-    <div class="general-content">
-    <%livestocks.forEach(function(live){%>
-        <div class="content">
-            <a href="/livestocks/<%=live._id%>">
-                <img height="auto" width="100%" src="<%= live.image[0].url%>" alt="<%=live.name%> for sales"/>
-                <div class="content-desc">
-                    <h1><%=live.name%></h1>
-                    <p><%=live.description%></p>
-                    <p>currency: Naira</p>
-                    <p>price: =N=<%=live.price%></p>
-                </div>
-                <button class="frontBtn">See more</button>
+            <p>
+                Discover livestock, poultry birds and farm-fresh poultry
+                products from sellers across Nigeria.
+            </p>
+
+            <a href="/livestocks/addnew" class="fg-primary-btn">
+                + Upload Your Products
             </a>
-            
+        </div>
+    </section>
+
+    <!-- CATEGORY INTRODUCTION -->
+    <section class="fg-category-intro">
+
+        <div class="fg-section-heading">
+            <span>WELCOME TO FARMGATE</span>
+            <h2>Connecting Farmers to Global Markets</h2>
         </div>
 
-        
-    <%})%>
-    </div>
-            
-        <div class="pagination">
-            <% if (currentPage > 1) { %>
-                <a href="/livestocks?page=<%= currentPage - 1 %>" class="page-btn">Previous</a>
-            <% } %>
+        <p>
+            Farmgate Nigeria provides an interactive marketplace where
+            farmers, livestock dealers and poultry producers can showcase
+            their products to potential buyers.
 
-            <% for (let i = 1; i <= totalPages; i++) { %>
-                <a href="/livestocks?page=<%= i %>" 
-                class="page-number <%= i === currentPage ? 'active' : '' %>">
-                    <%= i %>
+            Whether you deal in live goats, sheep, cattle, turkeys,
+            broilers, cockerels, spent layers, eggs or day-old chicks,
+            our platform helps you reach customers looking for
+            agricultural products at competitive farm-gate prices.
+        </p>
+
+        <div class="fg-category-features">
+
+            <div class="fg-feature">
+                <span>🐐</span>
+                <h3>Ruminants</h3>
+                <p>Goats, sheep and cattle.</p>
+            </div>
+
+            <div class="fg-feature">
+                <span>🐓</span>
+                <h3>Live Poultry</h3>
+                <p>Broilers, turkeys and cockerels.</p>
+            </div>
+
+            <div class="fg-feature">
+                <span>🥚</span>
+                <h3>Poultry Products</h3>
+                <p>Eggs and day-old chicks.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DAY OLD CHICKS INFORMATION -->
+    <section class="fg-chicks-info">
+
+        <div>
+            <span class="fg-eyebrow">POULTRY PRODUCERS</span>
+
+            <h2>Day-Old Chicks for Sale</h2>
+
+            <p>
+                Poultry farmers selling day-old chicks are encouraged
+                to indicate their brand names when uploading products.
+                This helps buyers identify the chicks they intend to purchase.
+            </p>
+
+            <div class="fg-brand-list">
+                <span>CHI</span>
+                <span>Zartech</span>
+                <span>Amo</span>
+                <span>Agrited</span>
+                <span>Seyyed</span>
+            </div>
+
+            <p class="fg-pet-link">
+                Interested in pets?
+                <a href="/pets">Explore our pet marketplace →</a>
+            </p>
+        </div>
+
+    </section>
+
+    <!-- PRODUCT LISTING -->
+    <section class="fg-products-section">
+
+        <div class="fg-products-heading">
+            <div>
+                <span class="fg-eyebrow">EXPLORE OUR MARKETPLACE</span>
+                <h2>Available Livestock & Poultry</h2>
+                <p>Browse products uploaded by sellers across Nigeria.</p>
+            </div>
+
+            <a href="/livestocks/addnew" class="fg-sell-link">
+                Sell on Farmgate →
+            </a>
+        </div>
+
+        <div class="fg-products-grid">
+
+            <% livestocks.forEach(function(live){ %>
+
+                <article class="fg-product-card">
+
+                    <a href="/livestocks/<%= live._id %>"
+                       class="fg-product-link">
+
+                        <div class="fg-product-image">
+
+                            <img
+                                src="<%= live.image[0].url %>"
+                                alt="<%= live.name %> for sale"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="fg-product-details">
+
+                            <h3><%= live.name %></h3>
+
+                            <p class="fg-product-description">
+                                <%= live.description %>
+                            </p>
+
+                            <div class="fg-product-price">
+                                <span>Price</span>
+                                <strong>
+                                    ₦<%= Number(live.price || 0).toLocaleString("en-NG") %>
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="fg-product-action">
+                            View Product <span>→</span>
+                        </div>
+
+                    </a>
+
+                </article>
+
+            <% }) %>
+
+        </div>
+
+        <% if (!livestocks.length) { %>
+
+            <div class="fg-empty-products">
+                <h3>No livestock products available yet.</h3>
+                <p>Be the first seller to upload a product.</p>
+
+                <a href="/livestocks/addnew" class="fg-primary-btn">
+                    Upload a Product
                 </a>
-            <% } %>
+            </div>
 
-            <% if (currentPage < totalPages) { %>
-                <a href="/livestocks?page=<%= currentPage + 1 %>" class="page-btn">Next</a>
-            <% } %>
-        </div>
+        <% } %>
 
-</div>
+    </section>
+
+    <!-- PAGINATION -->
+    <nav class="fg-pagination" aria-label="Product pages">
+
+        <% if (currentPage > 1) { %>
+            <a href="/livestocks?page=<%= currentPage - 1 %>"
+               class="fg-page-btn">
+                ← Previous
+            </a>
+        <% } %>
+
+        <% for (let i = 1; i <= totalPages; i++) { %>
+
+            <a href="/livestocks?page=<%= i %>"
+               class="fg-page-number <%= i === currentPage ? 'active' : '' %>">
+                <%= i %>
+            </a>
+
+        <% } %>
+
+        <% if (currentPage < totalPages) { %>
+            <a href="/livestocks?page=<%= currentPage + 1 %>"
+               class="fg-page-btn">
+                Next →
+            </a>
+        <% } %>
+
+    </nav>
+
+</main>
+
 <%- include("../partials/footer") %>

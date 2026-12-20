@@ -1,279 +1,641 @@
-<%- include("../partials/header")%>
-<div class="category">
-<head>
-    <!-- Meta Tags -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmgate Garden & Floriculture Services – Flowers, Landscaping & More</title>
-    <meta name="description" content="Farmgate Nigeria connects farmers and florists with customers nationwide. We offer landscaping, floriculture services, and sell natural & artificial flowers.">
-    <meta name="keywords" content="farmgate Nigeria, floriculture services, landscaping, flower shop Nigeria, natural flowers, artificial flowers, garden maintenance, ornamental flowers">
-    <meta name="robots" content="index, follow">
+<%- include("../partials/header") %>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="Farmgate Garden & Floriculture Services – Flowers & Landscaping">
-    <meta property="og:description" content="Showcase your flowers and gardening expertise. Farmgate Nigeria helps florists connect with customers nationwide and sell flowers and landscaping services.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="<%= image %>">
-    <meta property="og:url" content="https://farmgate.com.ng/flowers">
+<%
+    const pageTitle = "Garden & Floriculture Services in Nigeria | Farmgate";
+    const pageDescription = "Discover beautiful natural and artificial flowers, landscaping, garden maintenance and floriculture services on Farmgate Nigeria.";
+%>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Farmgate Garden & Floriculture Services">
-    <meta name="twitter:description" content="Join Farmgate Nigeria to showcase flowers, artificial plants, and landscaping services. Connect with clients nationwide.">
-    <meta property="og:image" content="<%= image %>">
+<main class="fg-flowers-page"></main>
+    <head>
+        <!-- Meta Tags -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Farmgate Garden & Floriculture Services – Flowers, Landscaping & More</title>
+        <meta name="description" content="Farmgate Nigeria connects farmers and florists with customers nationwide. We offer landscaping, floriculture services, and sell natural & artificial flowers.">
+        <meta name="keywords" content="farmgate Nigeria, floriculture services, landscaping, flower shop Nigeria, natural flowers, artificial flowers, garden maintenance, ornamental flowers">
+        <meta name="robots" content="index, follow">
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="<%= canonicalUrl %>">
-    <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Farmgate Nigeria",
-      "url": "https://farmgate.com.ng",
-      "logo": "https://farmgate.com.ng/pics/logo.png",
-      "sameAs": [
-        "https://www.facebook.com/Koyegarden",
-        "https://www.instagram.com/farmgatngr"
-      ],
-      "description": "Farmgate Nigeria connects farmers and florists with customers nationwide. We offer garden and floriculture services, including landscaping, flower arrangement, pest control, and sales of natural and artificial flowers.",
-      "department": {
-        "@type": "Organization",
-        "name": "Garden & Floriculture Services",
-        "url": "https://farmgate.com.ng/flowers",
-        "description": "Providing landscaping, garden maintenance, natural and artificial flowers for homes, offices, and events."
-      }
-    }
-    </script>
+        <!-- Open Graph / Facebook -->
+        <meta property="og:title" content="Farmgate Garden & Floriculture Services – Flowers & Landscaping">
+        <meta property="og:description" content="Showcase your flowers and gardening expertise. Farmgate Nigeria helps florists connect with customers nationwide and sell flowers and landscaping services.">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="<%= image %>">
+        <meta property="og:url" content="https://farmgate.com.ng/flowers">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Garden & Floriculture Services",
-      "description": "Expert landscaping, flower arrangements, maintenance of indoor and outdoor plants, and pest-control services across Nigeria.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Farmgate Nigeria",
-        "url": "https://farmgate.com.ng"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Nigeria"
-      }
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Farmgate Garden & Floriculture Services">
+        <meta name="twitter:description" content="Join Farmgate Nigeria to showcase flowers, artificial plants, and landscaping services. Connect with clients nationwide.">
+        <meta property="og:image" content="<%= image %>">
+        <link rel="stylesheet" href="stylesheet/flower.css">
+        <!-- Canonical URL -->
+        <link rel="canonical" href="<%= canonicalUrl %>">
+        <!-- JSON-LD Schema -->
+        <script type="application/ld+json">
         {
-          "@type": "Question",
-          "name": "What do we specialise in doing?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Planting and propagation of flowers; Maintenance and landscaping of flower gardens; Sales of natural and artificial flowers; Fumigation and pest-control services."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How quick do you handle delivery?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "All deliveries within South-west region (Lagos, Oyo, Osun, Ogun, Ondo, Ekiti) occur within 1 to 3 days."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will I need to pay for flowers before delivery?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No, you do not need to make payment before delivery, but a maximum of 2000 Naira may be required for delivery logistics."
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Farmgate Nigeria",
+          "url": "https://farmgate.com.ng",
+          "logo": "https://farmgate.com.ng/pics/logo.png",
+          "sameAs": [
+            "https://www.facebook.com/Koyegarden",
+            "https://www.instagram.com/farmgatngr"
+          ],
+          "description": "Farmgate Nigeria connects farmers and florists with customers nationwide. We offer garden and floriculture services, including landscaping, flower arrangement, pest control, and sales of natural and artificial flowers.",
+          "department": {
+            "@type": "Organization",
+            "name": "Garden & Floriculture Services",
+            "url": "https://farmgate.com.ng/flowers",
+            "description": "Providing landscaping, garden maintenance, natural and artificial flowers for homes, offices, and events."
           }
         }
+        </script>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Garden & Floriculture Services",
+          "description": "Expert landscaping, flower arrangements, maintenance of indoor and outdoor plants, and pest-control services across Nigeria.",
+          "provider": {
+            "@type": "Organization",
+            "name": "Farmgate Nigeria",
+            "url": "https://farmgate.com.ng"
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Nigeria"
+          }
+        }
+        </script>
+
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What do we specialise in doing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Planting and propagation of flowers; Maintenance and landscaping of flower gardens; Sales of natural and artificial flowers; Fumigation and pest-control services."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How quick do you handle delivery?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "All deliveries within South-west region (Lagos, Oyo, Osun, Ogun, Ondo, Ekiti) occur within 1 to 3 days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will I need to pay for flowers before delivery?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, you do not need to make payment before delivery, but a maximum of 2000 Naira may be required for delivery logistics."
+              }
+            }
+          ]
+        }
+        </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Available Flowers for Sale",
+      "description": "A list of natural and artificial flowers available for sale on Farmgate Nigeria.",
+      "url": "https://farmgate.com.ng/flowers",
+      "itemListElement": [
+        <% seedlings.forEach(function(crops, index){ %>
+        {
+          "@type": "ListItem",
+          "position": <%= index + 1 %>,
+          "item": {
+            "@type": "Product",
+            "name": "<%= crops.name %>",
+            "image": "<%= crops.image[0].url %>",
+            "description": "<%= crops.description %>",
+            "url": "https://farmgate.com.ng/<%= crops._id %>",
+            "offers": {
+              "@type": "Offer",
+              "price": "<%= crops.price || 0 %>",
+              "priceCurrency": "NGN",
+              "availability": "https://schema.org/InStock"
+
+            },
+            "seller": {
+            "@type": "Person"
+          }
+          }
+        }<% if (index !== seedlings.length - 1) { %>,<% } %>
+        <% }) %>
       ]
     }
     </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Available Flowers for Sale",
-  "description": "A list of natural and artificial flowers available for sale on Farmgate Nigeria.",
-  "url": "https://farmgate.com.ng/flowers",
-  "itemListElement": [
-    <% seedlings.forEach(function(crops, index){ %>
-    {
-      "@type": "ListItem",
-      "position": <%= index + 1 %>,
-      "item": {
-        "@type": "Product",
-        "name": "<%= crops.name %>",
-        "image": "<%= crops.image[0].url %>",
-        "description": "<%= crops.description %>",
-        "url": "https://farmgate.com.ng/<%= crops._id %>",
-        "offers": {
-          "@type": "Offer",
-          "price": "<%= crops.price || 0 %>",
-          "priceCurrency": "NGN",
-          "availability": "https://schema.org/InStock"
 
-        },
-         "seller": {
-        "@type": "Person"
-      }
-      }
-    }<% if (index !== seedlings.length - 1) { %>,<% } %>
-    <% }) %>
-  ]
-}
-</script>
-
-</head>
-
-    
-        <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-        <div class="flourist"></div>
-    <p>
-        At Farmgate Nigeria, we specialize in linking farmers with their target audience across the globe. 
-        We are committed to helping agricultural businesses connect with new customers and expand their reach 
-        nationwide.
-        if you have any farm product to display for sales, 
-        kindly click the "add to store" button below for your product's display and expect a call to action in some moment later
-    </p>
-        <h1 class="aboutHead">Garden and Floriculture Services</h1>
-    <div class="category">
-        <h3>Garden and Floriculture Services</h3>
-        At Farmgate Nigeria, our garden and floriculture services are designed to enhance the natural beauty 
-        of your environment, ensuring it remains clean, healthy, and free from harmful elements such as dirt, 
-        pests, and weeds. This section focuses on key services, including the establishment and maintenance 
-        of ornamental flowers, urban pest fumigation, as well as the cleaning and fumigation of both 
-        residential and commercial properties.
-        We invite skilled florists with impressive portfolios in landscape design, flower wreath making, 
-        and other related areas to join our interactive platform. As a member of our network, florists can 
-        leverage the Farmgate Nigerian platform to showcase their expertise and secure transformative projects 
-        from a wide audience of site visitors. Florists will have the opportunity to display a variety of 
-        ornamental plants, from indoor plants to hanging plants, wall plants, and more, giving them the chance
-         to reach potential clients looking for high-quality floriculture services.
-        <h3 class="aboutHead">Transform Your Space with Elegant Flower Designs and Expert Floriculture Services</h3>
-        Do you dream of an aesthetically pleasing environment filled with beautifully arranged flowers?
-        Are you looking for unique floral designs for your living room, office, or outdoor space?
-        Or perhaps you simply desire a dependable flower hub within your reach? You may not know it yet 
-        but your ideal flower shop is now closer than ever.
-        Farmgate Nigeria has been launched to serve all your needs in flower arrangement, landscaping, 
-        and indoor–outdoor beautification. Whether you prefer natural plants or low-maintenance 
-        artificial flowers, we have the perfect solution tailored to your style and budget.
-<h3 class="aboutHead">Artificial Flowers for Effortless Beauty — Imported, Durable, and Always Vibrant</h3>
-Many people worry about the stress and cost of maintaining natural flowers: daily watering, trimming, 
-and the inevitable ageing or fading of plants. This is why Farmgate Nigeria proudly introduces a 
-stunning collection of premium artificial flowers, imported from the USA, Brazil, and China.
-<h3 class="aboutHead"></h3>Our artificial flowers are:
-<ul>
-    <li>Vivid and bright all year round — they do not fade.</li>
-    <li>Maintenance-free — no watering or trimming required.</li>
-    <li>Perfectly structured — they retain their original shape, size, and colour.</li>
-    <li>Ideal for homes, offices, events, and long-term decorations.</li>
-</ul>
-
-<h3 class="aboutHead">Natural Flowers: Grown, Nurtured, and Maintained by Experts</h3>
-For lovers of natural beauty, we also cultivate and supply high-quality live plants.
-We plant, nurture, and maintain natural flowers to meet your exact preference.
-<h3 class="aboutHead">Our specialties include:</h3>
-<ul>
-    <li>Edge flowers: e.g. west-indian foreman and variegated ficus</li>
-    <li>Lower-edge flowers: eg. begonia and rose periwinkle</li>
-    <li>Spot flowers: eg. masqurede tree and christmass tree</li>
-    <li>Aromatic flowers: eg. Queen of the night</li>
-</ul>
-Simply tell us your desired style or floral arrangement, and our team will deliver a refreshing, 
-professionally designed transformation.
-<h3 class="aboutHead">Years of Expertise in Landscaping & Floriculture</h3>
-
-With extensive experience in floriculture and flower landscaping, Farmgate Nigeria offers unmatched 
-value in plant propagation, garden design, and long-term flower maintenance. We maintain a rich selection
-of natural flowers, including: West-Indian Foreman, Variegated Ficus and Plumbago Flower.
-And in the rare case that your preferred flower runs out of stock, we will propagate and restock the 
-exact quantity you need so you never miss your target.<br>
-We also offer fumigation services to combat pests that commonly attack lawns and flower beds such as:
-<ul>
-    <li>Termites on gardens and carpet grass</li>
-<li>Termites on cyca palm</li>
-<li>Soldier ants on flower plots</li>
-<li>Soldier ants around poultry areas</li>
-<li>Other garden-related pest concerns</li>
-</ul>
-<h3 class="aboutHead">Frequently Asked Questions</h3>
-<h4>What do we specialise in doing?</h4>
-<ul>
-    <li>Planting and propagation of flowers</li>
-    <li>Maintenance and landscaping of flower gardens</li>
-    <li>Sales of natural and artificial flowers</li>
-    <li>Fumigation and pest-control services</li>
-</ul>
-<h4>How quick do you handle delivery?</h4>
-<p>
-    all deliveries within South-west region(lagos, oyo, osun, ogun, ondo and ekiti) occur within 
-    1 to 3 days
-</p>
-<h4>will i need to pay for flowers before delivery?</h4>
-<p>
-    No! you don't to make payment for delivery before your flowers reaches you but you may be required to 
-    pay the maximum of 2000 naira for delivery logistics service to your door step
-</p>
+    </head>
 
 
-Your flowers and environment deserve the best protection — and we ensure they get it.
-<h3 class="aboutHead">Available Flowers for Sale — Premium Quality at Affordable Prices</h3>
-Below are the varieties currently available at highly competitive prices.
-You are guaranteed value, durability, and beauty with every purchase.
 
-    </div>
+    <!-- HERO SECTION -->
 
-    <div class="add-new">
-        <button><a href="/flowers/addnew">Click to upload new</a></button>
-        <p>List of the available agrocommodities for sales</p>
-    </div>
-    <div class="general-content">
-        <%if(seedlings.length === 0){%>
-            <div class="no-products">
-                <p>No product at the moment, please check back later</p>
+    <section class="fg-flower-hero">
+
+        <div class="fg-flower-hero-content">
+
+            <span class="fg-flower-eyebrow">
+                FARMGATE GARDEN & FLORICULTURE
+            </span>
+
+            <h1>
+                Bring Nature's Beauty Into Your Space
+            </h1>
+
+            <p>
+                Discover beautiful flowers, professional landscaping,
+                garden maintenance and floriculture services.
+            </p>
+
+            <a href="/flowers/addnew" class="fg-hero-button">
+                Showcase Your Flowers
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="fg-flower-intro">
+
+        <div class="fg-section-heading">
+
+            <span>WELCOME TO FARMGATE</span>
+
+            <h2>
+                Garden and Floriculture Services
+            </h2>
+
+            <p>
+                Connecting florists, gardeners and customers
+                through a growing agricultural marketplace.
+            </p>
+
+        </div>
+
+        <p>
+            At Farmgate Nigeria, we specialise in linking farmers,
+            florists and agricultural businesses with their target
+            audience. Our platform provides an opportunity for
+            businesses and skilled professionals to showcase their
+            products and services to customers nationwide.
+        </p>
+
+        <p>
+            If you have flowers, ornamental plants, landscaping
+            services or other garden-related products to display
+            for sale, you can register and upload your products
+            through our platform.
+        </p>
+
+    </section>
+
+
+    <!-- LANDSCAPING SERVICES -->
+
+    <section class="fg-flower-section">
+
+        <div class="fg-section-heading">
+
+            <span>BEAUTIFUL ENVIRONMENTS</span>
+
+            <h2>
+                Transform Your Environment With Professional Landscaping
+            </h2>
+
+        </div>
+
+        <p>
+            Our garden and floriculture services are designed to
+            enhance the natural beauty of residential and commercial
+            environments while ensuring that gardens remain clean,
+            healthy and attractive.
+        </p>
+
+        <p>
+            We focus on the establishment and maintenance of
+            ornamental flowers, landscaping, urban pest fumigation
+            and the cleaning and maintenance of residential and
+            commercial properties.
+        </p>
+
+        <p>
+            We also invite skilled florists and landscape designers
+            with impressive portfolios to join the Farmgate platform.
+            Our marketplace provides an opportunity to showcase
+            professional expertise and connect with potential clients.
+        </p>
+
+    </section>
+
+
+    <!-- ARTIFICIAL FLOWERS -->
+
+    <section class="fg-flower-feature">
+
+        <div class="fg-flower-feature-content">
+
+            <span class="fg-feature-label">
+                BEAUTY WITHOUT THE DAILY MAINTENANCE
+            </span>
+
+            <h2>
+                Artificial Flowers for Effortless Beauty
+            </h2>
+
+            <p>
+                Maintaining natural flowers can require regular
+                watering, trimming and other maintenance activities.
+                Artificial flowers provide an attractive alternative
+                for people who prefer beautiful decorations without
+                the demands of daily plant care.
+            </p>
+
+            <p>
+                Farmgate Nigeria introduces a collection of artificial
+                flowers imported from the USA, Brazil and China.
+            </p>
+
+            <h3>Why Choose Artificial Flowers?</h3>
+
+            <ul>
+                <li>Beautiful colours throughout the year.</li>
+                <li>No watering or regular trimming required.</li>
+                <li>They retain their original decorative structure.</li>
+                <li>Suitable for homes, offices and special events.</li>
+                <li>Ideal for long-term interior decorations.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- NATURAL FLOWERS -->
+
+    <section class="fg-flower-section">
+
+        <div class="fg-section-heading">
+
+            <span>GROWN AND NURTURED WITH CARE</span>
+
+            <h2>
+                Natural Flowers and Ornamental Plants
+            </h2>
+
+            <p>
+                Enjoy the refreshing beauty of naturally grown flowers
+                and professionally maintained ornamental plants.
+            </p>
+
+        </div>
+
+        <p>
+            For lovers of natural beauty, we cultivate, nurture and
+            supply live plants to meet different landscaping and
+            decorative preferences.
+        </p>
+
+        <h3>Our Specialties Include:</h3>
+
+        <div class="fg-flower-specialties">
+
+            <div class="fg-specialty-card">
+                <h3>Edge Flowers</h3>
+                <p>
+                    West-Indian Foreman and Variegated Ficus.
+                </p>
             </div>
-        <%}else{%>
-            <%seedlings.forEach(function(crops){%>
-                <div class="content">
-                    <a href="/flowers/<%=crops._id%>">
-                        <img height="auto" width="100%" src="<%= crops.image[0].url%>" alt="buy beautiful <%=crops.name%> flowers"/>
-                        <div class="content-desc">
-                            <h3><%=crops.name%></h3>
-                            <p><%=crops.description%></p>
-                            <p>currency: Naira</p>
-                            <p>price: =N=<%=crops.price%></p>
-                        </div>
-                        <button class="frontBtn">See more</button>
-                    </a>
-                </div>
-            <%})%>
-        <%}%>
-    
-</div>
 
-            <div class="pagination">
+            <div class="fg-specialty-card">
+                <h3>Lower-Edge Flowers</h3>
+                <p>
+                    Begonia and Rose Periwinkle.
+                </p>
+            </div>
+
+            <div class="fg-specialty-card">
+                <h3>Spot Flowers</h3>
+                <p>
+                    Masquerade Tree and Christmas Tree.
+                </p>
+            </div>
+
+            <div class="fg-specialty-card">
+                <h3>Aromatic Flowers</h3>
+                <p>
+                    Queen of the Night and other fragrant flowers.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LANDSCAPING EXPERIENCE -->
+
+    <section class="fg-flower-section">
+
+        <div class="fg-section-heading">
+
+            <span>EXPERTISE AND EXPERIENCE</span>
+
+            <h2>
+                Landscaping and Long-Term Flower Maintenance
+            </h2>
+
+        </div>
+
+        <p>
+            Farmgate Nigeria offers services in plant propagation,
+            garden design and flower maintenance. Our selection
+            includes West-Indian Foreman, Variegated Ficus and
+            Plumbago Flower.
+        </p>
+
+        <p>
+            Where a preferred flower variety is temporarily
+            unavailable, we can propagate and restock the required
+            quantity based on availability and the customer's needs.
+        </p>
+
+    </section>
+
+
+    <!-- PEST CONTROL -->
+
+    <section class="fg-flower-section fg-pest-section">
+
+        <div class="fg-section-heading">
+
+            <span>PROTECT YOUR GARDEN</span>
+
+            <h2>
+                Garden Fumigation and Pest Control
+            </h2>
+
+            <p>
+                Protecting ornamental plants, lawns and flower beds
+                from common garden pests.
+            </p>
+
+        </div>
+
+        <p>
+            We also provide fumigation services to address pest
+            problems commonly associated with gardens and
+            surrounding environments.
+        </p>
+
+        <ul>
+            <li>Termites affecting gardens and carpet grass.</li>
+            <li>Termites affecting Cycas palms.</li>
+            <li>Soldier ants around flower plots.</li>
+            <li>Soldier ants around poultry areas.</li>
+            <li>Other garden-related pest concerns.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- FAQ SECTION -->
+
+    <section class="fg-flower-faq">
+
+        <div class="fg-section-heading">
+
+            <span>NEED MORE INFORMATION?</span>
+
+            <h2>
+                Frequently Asked Questions
+            </h2>
+
+        </div>
+
+        <div class="fg-faq-item">
+
+            <h3>
+                What do we specialise in doing?
+            </h3>
+
+            <ul>
+                <li>Planting and propagation of flowers.</li>
+                <li>Maintenance and landscaping of flower gardens.</li>
+                <li>Sales of natural and artificial flowers.</li>
+                <li>Fumigation and pest-control services.</li>
+            </ul>
+
+        </div>
+
+
+        <div class="fg-faq-item">
+
+            <h3>
+                How quickly do you handle delivery?
+            </h3>
+
+            <p>
+                Deliveries within the South-West region, including
+                Lagos, Oyo, Osun, Ogun, Ondo and Ekiti, generally
+                take between 1 and 3 days.
+            </p>
+
+        </div>
+
+
+        <div class="fg-faq-item">
+
+            <h3>
+                Will I need to pay for flowers before delivery?
+            </h3>
+
+            <p>
+                Under our stated delivery arrangement, you do not
+                need to pay for the flowers before they reach you.
+                However, a delivery logistics fee of up to ₦2,000
+                may be required.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCT MARKETPLACE -->
+
+    <section class="fg-flower-marketplace">
+
+        <div class="fg-section-heading">
+
+            <span>EXPLORE OUR MARKETPLACE</span>
+
+            <h2>
+                Available Flowers for Sale
+            </h2>
+
+            <p>
+                Explore available natural flowers, artificial flowers
+                and ornamental plants listed on Farmgate Nigeria.
+            </p>
+
+        </div>
+
+
+        <!-- UPLOAD PRODUCT BUTTON -->
+
+        <div class="fg-flower-upload">
+
+            <div>
+                <h3>
+                    Are you a florist or flower seller?
+                </h3>
+
+                <p>
+                    Showcase your flowers and reach potential
+                    customers through Farmgate Nigeria.
+                </p>
+            </div>
+
+            <a href="/flowers/addnew" class="fg-upload-button">
+                + Add Your Product
+            </a>
+
+        </div>
+
+
+        <!-- PRODUCT LISTINGS -->
+
+        <div class="general-content">
+
+            <% if (seedlings.length === 0) { %>
+
+                <div class="no-products">
+
+                    <h3>
+                        No Flowers Available Yet
+                    </h3>
+
+                    <p>
+                        There are currently no flower products
+                        listed here. Please check back later.
+                    </p>
+
+                    <a href="/flowers/addnew">
+                        Be the first to upload a product
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <% seedlings.forEach(function(crops) { %>
+
+                    <article class="content">
+
+                        <a href="/flowers/<%= crops._id %>">
+
+                            <div class="fg-product-image">
+
+                                <img
+                                    src="<%= crops.image && crops.image.length ? crops.image[0].url : '/pics/placeholder.png' %>"
+                                    alt="<%= crops.name %> flowers available on Farmgate Nigeria"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+
+                            <div class="content-desc">
+
+                                <h3>
+                                    <%= crops.name %>
+                                </h3>
+
+                                <p class="fg-product-description">
+                                    <%= crops.description %>
+                                </p>
+
+                                <p class="fg-product-price">
+                                    ₦<%= Number(crops.price || 0).toLocaleString("en-NG") %>
+                                </p>
+
+                            </div>
+
+                            <span class="frontBtn">
+                                View Product
+                            </span>
+
+                        </a>
+
+                    </article>
+
+                <% }) %>
+
+            <% } %>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <% if (totalPages > 1) { %>
+
+            <nav class="pagination" aria-label="Flower product pages">
+
                 <% if (currentPage > 1) { %>
-                    <a href="/flowers?page=<%= currentPage - 1 %>" class="page-btn">Previous</a>
+
+                    <a href="/flowers?page=<%= currentPage - 1 %>"
+                       class="page-btn">
+                        Previous
+                    </a>
+
                 <% } %>
+
 
                 <% for (let i = 1; i <= totalPages; i++) { %>
-                    <a href="/flowers?page=<%= i %>" 
-                        class="page-number <%= i === currentPage ? 'active' : '' %>">
+
+                    <a
+                        href="/flowers?page=<%= i %>"
+                        class="page-number <%= i === currentPage ? 'active' : '' %>"
+                        <%= i === currentPage ? 'aria-current="page"' : '' %>
+                    >
                         <%= i %>
                     </a>
+
                 <% } %>
 
+
                 <% if (currentPage < totalPages) { %>
-                    <a href="/flowers?page=<%= currentPage + 1 %>" class="page-btn">Next</a>
+
+                    <a href="/flowers?page=<%= currentPage + 1 %>"
+                       class="page-btn">
+                        Next
+                    </a>
+
                 <% } %>
-          </div>
-</div>
+
+            </nav>
+
+        <% } %>
+
+    </section>
+
+</main>
+
 <%- include("../partials/footer") %>

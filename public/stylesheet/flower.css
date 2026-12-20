@@ -1,0 +1,243 @@
+
+/* HERO SECTION */
+
+.fg-flower-hero {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(10, 45, 27, .88), rgba(10, 45, 27, .2)),
+        url("/pics/florist.jpg") center / cover no-repeat;
+    color: white;
+}
+
+.fg-flower-hero-content {
+    max-width: 600px;
+}
+
+.fg-flower-eyebrow,
+.fg-section-heading span,
+.fg-feature-label {
+    color: #d8a83d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.fg-flower-hero h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 15px 0;
+    color: white;
+}
+
+.fg-flower-hero p {
+    color: #f0f5ef;
+    font-size: 16px;
+}
+
+.fg-hero-button,
+.fg-upload-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    border-radius: 7px;
+    background: #e7b64f;
+    color: #173d29;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* SECTION HEADINGS */
+
+.fg-section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.fg-section-heading h2 {
+    color: #185b38;
+    font-size: clamp(22px, 3vw, 30px);
+    margin: 10px 0;
+}
+
+.fg-section-heading p {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* GENERAL SECTIONS */
+
+.fg-flower-section,
+.fg-flower-feature,
+.fg-flower-faq,
+.fg-flower-marketplace {
+    background: white;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 15px;
+    border: 1px solid #e4ebe5;
+}
+
+.fg-flower-section > h3 {
+    color: #17643e;
+    margin-top: 22px;
+}
+
+.fg-flower-section ul {
+    padding-left: 25px;
+}
+
+.fg-flower-section li {
+    margin: 8px 0;
+}
+
+/* ARTIFICIAL FLOWERS */
+
+.fg-flower-feature {
+    background: #edf6ef;
+    border-left: 5px solid #278451;
+}
+
+.fg-flower-feature h2 {
+    color: #185b38;
+    font-size: 27px;
+}
+
+.fg-flower-feature h3 {
+    color: #185b38;
+}
+
+/* FLOWER SPECIALTIES */
+
+.fg-flower-specialties {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.fg-specialty-card {
+    padding: 20px;
+    background: #f3f8f3;
+    border-radius: 10px;
+    border: 1px solid #dceade;
+}
+
+.fg-specialty-card h3 {
+    color: #17643e;
+    margin: 0 0 8px;
+}
+
+.fg-specialty-card p {
+    margin: 0;
+}
+
+/* FAQ */
+
+.fg-faq-item {
+    padding: 18px;
+    margin: 15px 0;
+    background: #f5faf6;
+    border-radius: 9px;
+}
+
+.fg-faq-item h3 {
+    color: #17643e;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* MARKETPLACE UPLOAD */
+
+.fg-flower-upload {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #edf6ef;
+    border-radius: 12px;
+}
+
+.fg-flower-upload h3 {
+    color: #185b38;
+}
+
+.fg-flower-upload p {
+    margin-bottom: 0;
+}
+
+.fg-upload-button {
+    margin-top: 0;
+    background: #1d7045;
+    color: white;
+}
+
+/* PRODUCT IMAGE */
+
+.fg-flowers-page .fg-product-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: #f1f5f1;
+}
+
+.fg-flowers-page .fg-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fg-flowers-page .fg-product-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fg-flowers-page .fg-product-price {
+    color: #17643e;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.fg-flowers-page .frontBtn {
+    text-align: center;
+}
+
+/* EMPTY STATE */
+
+.fg-flowers-page .no-products a {
+    color: #17643e;
+    font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .fg-flower-hero {
+        min-height: 300px;
+        padding: 25px 18px;
+    }
+
+    .fg-flower-section,
+    .fg-flower-feature,
+    .fg-flower-faq,
+    .fg-flower-marketplace {
+        padding: 20px 16px;
+    }
+
+    .fg-flower-specialties {
+        grid-template-columns: 1fr;
+    }
+
+    .fg-flower-upload {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
