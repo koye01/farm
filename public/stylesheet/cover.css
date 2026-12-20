@@ -742,6 +742,68 @@ body > ol li {
 }
 
 
+/* FARMGATE LOGO */
+
+.search-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 0 auto 25px;
+}
+
+.farmgate-logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.farmgate-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.farmgate-logo:hover img {
+    transform: scale(1.06);
+}
+
+.brand-description {
+    text-align: left;
+}
+
+.brand-description h2 {
+    margin: 0;
+    color: #176b3a;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.brand-description p {
+    margin: 0;
+    color: #758579;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+
+    .search-brand {
+        gap: 10px;
+    }
+
+    .farmgate-logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .brand-description h2 {
+        font-size: 22px;
+    }
+
+}
+
+
 /* =========================================
    ANIMATIONS
 ========================================= */
@@ -833,6 +895,8 @@ body > ol li {
         flex: 1 1 40%;
     }
 }
+
+
 
 @media (max-width: 400px) {
 

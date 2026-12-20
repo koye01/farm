@@ -1,37 +1,65 @@
 // const user = require("../models/user");
 
 document.addEventListener('DOMContentLoaded', function () {
+// --------------- Image Slider ----------------
 
-    // --------------- Image Slider ----------------
-    var imgs = document.querySelectorAll(".slider img");
-    var dots = document.querySelectorAll(".dot");
-    var currentImg = 0;
+const imgs = document.querySelectorAll(".slider img, .product-slide");
+const dots = document.querySelectorAll(".dot, .gallery-dot");
 
-    // Auto change slide every 3 seconds (if needed, you can uncomment)
-    const interval = 3000;
-    setInterval(function () {
-        currentImg = (currentImg + 1) % imgs.length; // Loop back to the first image after the last one
-        changeSlide(currentImg);
-    }, interval);
+let currentImg = 0;
 
-    // Change slide when clicking on a dot
-    dots.forEach((dot, index) => {
-        dot.addEventListener("click", function() {
-            changeSlide(index); // Change to the corresponding image
-        });
-    });
+// Display selected image
+function changeSlide(n) {
 
-    function changeSlide(n) {
-        // Hide all images and remove active class from all dots
-        imgs.forEach((img, index) => {
-            img.classList.remove("active");
-            dots[index].classList.remove("active");
-        });
+    if (imgs.length === 0) return;
 
-        // Show the selected image and set the corresponding dot as active
-        imgs[n].classList.add("active");
+    if (n < 0 || n >= imgs.length) return;
+
+    // Remove active class from all images
+    imgs.forEach(img => img.classList.remove("active"));
+
+    // Remove active class from all dots
+    dots.forEach(dot => dot.classList.remove("active"));
+
+    // Activate selected image
+    imgs[n].classList.add("active");
+
+    // Activate corresponding dot if available
+    if (dots[n]) {
         dots[n].classList.add("active");
     }
+
+    currentImg = n;
+}
+
+// Initialize first image
+if (imgs.length > 0) {
+
+    changeSlide(0);
+
+    // Automatic slider
+    if (imgs.length > 1) {
+
+        setInterval(function () {
+
+            currentImg = (currentImg + 1) % imgs.length;
+
+            changeSlide(currentImg);
+
+        }, 3000);
+    }
+
+    // Navigation dots
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", function () {
+
+            changeSlide(index);
+
+        });
+
+    });
+}
 
     // --------------- not more than 3 images ----------------
     // function Toggle() {

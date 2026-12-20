@@ -1,4 +1,5 @@
 <%-include("./partials/header")%>
+<link rel="stylesheet" href="/stylesheet/details.css">
 <head>
     <!-- Basic Meta Tags -->
     <meta charset="UTF-8">
@@ -88,189 +89,420 @@
     <% } %>
 </head>
 
-<% if(detailed.category != 'Agricultural talk'){ %>
-    <h1><%= detailed.name %> for sales</h1>
-<% }else{ %>
- <h1>open discussion on <%= detailed.name %></h1>
-<% }%>
 
-<div class="koye">
-    <div class="showpage">
-        <div class="slider">
-            <div>
-                <img src="<%= detailed.image[0].url %>" alt="<%= detailed.name %> 1" class="active" />
-                <img src="<%= detailed.image[1].url %>" alt="<%= detailed.name %> 2" />
-                <img src="<%= detailed.image[2].url %>" alt="<%= detailed.name %> 3" />
-            </div>
-            <div class="navigation-button">
-                <span class="dot active" onclick="changeSlide(0)"></span>
-                <span class="dot" onclick="changeSlide(1)"></span>
-                <span class="dot" onclick="changeSlide(2)"></span>
-            </div>
-        </div>
-            
-        <div class="descp">
-            <p><%= detailed.description %></p>
-                <% if (detailed.location) { %>
-                    <p>product's location: <%= detailed.location %></p>
-                <% } %>
 
-                <% if(detailed.category !== "Agricultural talk"){%>
-                    <p>Price: =N=<%= detailed.price %></p>
-                <%}%>
-                
-                <em>submitted by </em><a href="/user/<%=detailed.author.id._id%>"><strong> <%=detailed.author.username.toUpperCase()%> </strong></a>
-                <%=detailed.author.phone%>
-                <!-- <%=detailed.author.email%> -->
-                <div class="control-button">
-                    <%if(currentUser && detailed.author.id._id.equals(currentUser._id) || currentUser && currentUser.isAdmin){%>
-                        <a href="/<%=detailed.category%>/<%= detailed.id%>/edit"><button id="button-float" class="edit-button">Edit</button></a>
-                        <form action="/<%=detailed.category%>/<%= detailed.id%>" method="POST">
-                            <button id="button-float" class="delete-button">Delete</button>
-                        </form>
-                    <%}%>
-                
-            </div>
-              <div class="rating">
-                <h3>Seller Rating: </h3>
-                    <% if (avgRating > 0) { %>
-                    <div>
-                        <% for (let i = 1; i <= 5; i++) { %>
-                            <% if (i <= Math.round(avgRating)) { %>
-                                ★
-                            <% } else { %>
-                                ☆
-                            <% } %>
+<main class="product-details-page">
+
+    <!-- BREADCRUMB -->
+    <nav class="product-breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/<%= detailed.category %>"><%= detailed.category %></a>
+        <span>/</span>
+        <span><%= detailed.name %></span>
+    </nav>
+
+    <!-- PAGE TITLE -->
+    <header class="product-heading">
+        <% if(detailed.category != 'Agricultural talk'){ %>
+            <span class="product-category-label">Agricultural Marketplace</span>
+            <h1><%= detailed.name %></h1>
+        <% } else { %>
+            <span class="product-category-label">Farmgate Community</span>
+            <h1>Discussion: <%= detailed.name %></h1>
+        <% } %>
+    </header>
+
+    <!-- PRODUCT CONTENT -->
+    <section class="product-layout">
+
+        <!-- IMAGE GALLERY -->
+        <div class="product-gallery-card">
+
+            <div class="product-slider">
+
+                <% if(detailed.image && detailed.image.length > 0){ %>
+
+                    <% detailed.image.slice(0, 3).forEach((photo, index) => { %>
+
+                        <% if(photo && photo.url){ %>
+                        <img
+                            src="<%= photo.url %>"
+                            alt="<%= detailed.name %> - Image <%= index + 1 %>"
+                            class="product-slide <%= index === 0 ? 'active' : '' %>"
+                            loading="<%= index === 0 ? 'eager' : 'lazy' %>"
+                        >
                         <% } %>
-                        <span>(<%= avgRating %> out of 5)</span>
-                    </div>
-                    <% } else { %>
-                    <p>No ratings yet</p>
-                    <% } %>
-              </div>
-            
-              <div class="review">
-                <h3>Recent Reviews</h3>
-                <% const seller = detailed.author.id; %>
-                <% if (!seller || seller.reviews.length === 0) { %>
-                <p>No reviews yet.</p>
+
+                    <% }) %>
+
                 <% } else { %>
 
-                <% seller.reviews.slice(0, 3).forEach(review => { %>
-                    <div class="review-box">
-                        <strong><%= review.author.username %></strong>
-                        <div>
-                        <% for (let i = 1; i <= 5; i++) { %>
-                            <% if (i <= review.rating) { %> ★ <% } else { %> ☆ <% } %>
-                        <% } %>
-                        </div>
-                        <p><%= review.message %></p>
+                    <div class="product-no-image">
+                        <span>Image unavailable</span>
                     </div>
+
+                <% } %>
+
+                <% if(detailed.image && detailed.image.filter(photo => photo && photo.url).length > 1){ %>
+
+                <button type="button" class="slider-arrow slider-prev" onclick="changeSlide(-1)" aria-label="Previous image">
+                    &#10094;
+                </button>
+
+                <button type="button" class="slider-arrow slider-next" onclick="changeSlide(1)" aria-label="Next image">
+                    &#10095;
+                </button>
+
+                <% } %>
+
+            </div>
+
+            <div class="product-gallery-dots">
+                <% if(detailed.image){ %>
+                    <% detailed.image.slice(0, 3).filter(photo => photo && photo.url).forEach((photo, index) => { %>
+                        <button
+                            type="button"
+                            class="gallery-dot <%= index === 0 ? 'active' : '' %>"
+                            onclick="changeSlide('<%= index %>')"
+                            aria-label="View image <%= index + 1 %>">
+                        </button>
+                    <% }) %>
+                <% } %>
+            </div>
+
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-information-card">
+
+            <div class="product-description-section">
+                <h2>Product Description</h2>
+                <p class="product-description"><%= detailed.description %></p>
+            </div>
+
+            <% if(detailed.category !== "Agricultural talk"){ %>
+
+                <div class="product-price-section">
+                    <span class="price-label">Selling Price</span>
+                    <h2>₦<%= Number(detailed.price || 0).toLocaleString('en-NG') %></h2>
+                </div>
+
+            <% } %>
+
+            <% if(detailed.location){ %>
+                <div class="product-location">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <small>Product Location</small>
+                        <p><%= detailed.location %></p>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- SELLER INFORMATION -->
+            <div class="seller-card">
+
+                <h3>Seller Information</h3>
+
+                <div class="seller-details">
+
+                    <div class="seller-avatar">
+                        <%= detailed.author.username.charAt(0).toUpperCase() %>
+                    </div>
+
+                    <div class="seller-name">
+                        <a href="/user/<%= detailed.author.id._id %>">
+                            <strong><%= detailed.author.username %></strong>
+                        </a>
+                        <small>Farmgate Seller</small>
+                    </div>
+
+                </div>
+
+                <% if(detailed.author.phone){ %>
+                    <div class="seller-contact">
+                        <span>☎</span>
+                        <a href="tel:<%= detailed.author.phone %>">
+                            <%= detailed.author.phone %>
+                        </a>
+                    </div>
+                <% } %>
+
+                <div class="seller-rating">
+
+                    <strong>Seller Rating</strong>
+
+                    <% if(avgRating > 0){ %>
+
+                        <div class="rating-stars">
+                            <% for(let i = 1; i <= 5; i++){ %>
+                                <span class="<%= i <= Math.round(avgRating) ? 'star-filled' : 'star-empty' %>">
+                                    ★
+                                </span>
+                            <% } %>
+                            <small><%= avgRating %> / 5</small>
+                        </div>
+
+                    <% } else { %>
+
+                        <p>No ratings yet</p>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+            <!-- ADMIN / OWNER CONTROLS -->
+            <% if(currentUser && (detailed.author.id._id.equals(currentUser._id) || currentUser.isAdmin)){ %>
+
+                <div class="product-management">
+
+                    <a href="/<%= detailed.category %>/<%= detailed.id %>/edit" class="manage-edit">
+                        Edit Listing
+                    </a>
+
+                    <form action="/<%= detailed.category %>/<%= detailed.id %>?_method=delete" method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this listing?')">
+
+                        <button type="submit" class="manage-delete">
+                            Delete Listing
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+    <!-- INQUIRY SECTION -->
+    <section class="product-inquiry-section">
+
+        <div class="inquiry-intro">
+            <span class="inquiry-icon">✉</span>
+            <h2>Interested in this listing?</h2>
+            <p>Send an inquiry directly to <strong><%= detailed.author.username %></strong>.</p>
+            <small>Contact the seller to confirm product availability, specifications and delivery arrangements.</small>
+        </div>
+
+        <form action="/order/<%= detailed.id %>" method="POST" class="modern-inquiry-form">
+
+            <div class="inquiry-field">
+                <label for="name">Your Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="inquiry-field">
+                <label for="telephone">Telephone Number</label>
+                <input type="tel" id="telephone" name="telephone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="inquiry-field">
+                <label for="enquiry">Your Message</label>
+                <textarea id="enquiry" name="enquiry" rows="5"
+                    placeholder="I'm interested in this product. Kindly provide more information..." required></textarea>
+            </div>
+
+            <button type="submit" class="send-inquiry-btn">
+                Send Inquiry →
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- SELLER REVIEWS -->
+    <section class="product-reviews-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">CUSTOMER FEEDBACK</span>
+                <h2>Seller Reviews</h2>
+            </div>
+
+            <a href="/user/<%= detailed.author.id._id %>">View Seller Profile →</a>
+        </div>
+
+        <% const seller = detailed.author.id; %>
+
+        <% if(!seller || !seller.reviews || seller.reviews.length === 0){ %>
+
+            <div class="empty-review">
+                <span>☆</span>
+                <p>No customer reviews yet.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="reviews-grid">
+
+                <% seller.reviews.slice(0, 3).forEach(review => { %>
+
+                    <article class="review-card">
+
+                        <strong><%= review.author.username %></strong>
+
+                        <div class="review-card-stars">
+                            <% for(let i = 1; i <= 5; i++){ %>
+                                <span class="<%= i <= review.rating ? 'star-filled' : 'star-empty' %>">★</span>
+                            <% } %>
+                        </div>
+
+                        <p><%= review.message %></p>
+
+                    </article>
+
                 <% }) %>
 
-                <% if (seller.reviews.length > 3) { %>
-                    <a href="/user/<%= seller._id %>">View all reviews →</a>
-                <% } %>
-
-                <% } %>
-              </div>
-
-
-        </div>    
-           
-    </div>
-
-<!-- Inquiry Form -->
-    
-        
-                <div class="inquiry-form">
-                <h3>Send Inquiry to <%= detailed.author.username %></h3>
-                <form action="/order/<%= detailed.id %>" method="POST">
-                   <!-- <div class="inquiry-form>  -->
-                    <div class="form-set">
-                        <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" placeholder="Your full name here" required>
-
-                        <label for="telephone">Telephone:</label>
-                        <input type="tel" id="telephone" name="telephone" placeholder="phone number" required>
-
-                        <label for="enquiry">Enquiry:</label>
-                        <textarea placeholder="write your message..." id="enquiry" name="enquiry" rows="4" required></textarea>
-
-                        <button type="submit">Send Inquiry</button>
-                   </div>
-                </div>
-                </form>
             </div>
+
+            <% if(seller.reviews.length > 3){ %>
+                <a class="all-reviews-link" href="/user/<%= seller._id %>">
+                    View all customer reviews →
+                </a>
+            <% } %>
+
+        <% } %>
+
+    </section>
+
+    <!-- COMMENTS -->
+    <section class="product-comments-section">
+
+        <div class="section-heading comments-heading">
+            <div>
+                <span class="section-eyebrow">COMMUNITY CONVERSATION</span>
+                <h2>Comments & Discussions</h2>
+            </div>
+
+            <a href="/<%= detailed.category %>/<%= detailed.id %>/comment/new" class="add-comment-btn">
+                + Add Comment
+            </a>
         </div>
-    </div>
-        
 
-    
-    <div class="comment-session">
-        <button class="frontBtn">
-            <a href="/<%=detailed.category%>/<%=detailed.id%>/comment/new">Add comment</a>
-        </button>
-        <% detailed.comments.forEach(function(comment){ %>
-            <div id="comment-<%= comment._id %>" class="comment-block">
-            <!-- <h3><%=detailed.comments.length + comment.replies.length%> comment(s)</h3>  -->
-                <p class="comment-link">
-                    <b>
-                        <a href="/user/<%= comment.author.id._id %>"><%= comment.author.username %>:</a>
-                    </b>
-                </p>
-                <p><%= comment.post %></p>
-    
-                <!-- Loop through replies for the current comment -->
-                <% if(comment.replies && comment.replies.length > 0){ %>
-                    <div class="replies">
-                        <% comment.replies.forEach(function(reply){ %>
-                            <div id="reply-<%= reply._id %>" class="reply-block">
-                                <p class="comment-link">
-                                    <b>
-                                        <a href="/user/<%= reply.author.id %>"><%= reply.author.username %>:</a>
-                                    </b>
-                                </p>
-                                <p><%= reply.post %></p>
-                            <div class="response">
-                                <!-- edit button for reply post -->
-                                    <% if(currentUser && (reply.author.id.equals(currentUser._id) || currentUser.isAdmin)){ %>
-                                <button class="reply-btn-edit">
-                                    <a href="/<%=detailed.category%>/<%= detailed.id %>/comment/<%= comment._id %>/reply/<%=reply._id%>/edit"> 
-                                    edit </a> 
-                                </button>
+        <% if(!detailed.comments || detailed.comments.length === 0){ %>
 
-                                <!-- delete button for reply post -->
-                                <form action="/<%=detailed.category%>/<%= detailed.id %>/comment/<%= comment._id %>/reply/<%=reply._id%>?_method=delete" method="POST">
-                                    <button class="reply-btn-delete">Delete</button>
-                                </form>
-                                    <%}%>
-                            </div>
-                            </div>
-                        <% }); %>
-                    </div>
-                <% } %>
-    
-                <!-- Reply Button -->
-                <div class="reply">
-                    <button><a href="/<%=detailed.category%>/<%= detailed.id %>/comment/<%= comment._id %>/reply">
-                        reply comment</a></button>
-                </div>
-    
-                <!-- Comment Control (Edit/Delete) -->
-                <div class="control-button">
-                    <% if(currentUser && (comment.author.id.equals(currentUser._id) || currentUser.isAdmin)){ %>
-                        <a href="/<%=detailed.category%>/<%= detailed.id %>/comment/<%= comment._id %>/edit"><button class="edit-button">Edit</button></a>
-                        <form action="/<%=detailed.category%>/<%= detailed.id %>/comment/<%= comment._id %>?_method=delete" method="POST">
-                            <button class="delete-button">Delete</button>
-                        </form>
-                    <% } %>
-                </div>
+            <div class="empty-comments">
+                <p>No comments yet. Be the first to join the discussion.</p>
             </div>
-        <% }); %>
-    </div>
-   <script src="/js/myjs.js" ></script>
-   
-    
-</div>
+
+        <% } else { %>
+
+            <% detailed.comments.forEach(function(comment){ %>
+
+                <article id="comment-<%= comment._id %>" class="modern-comment-card">
+
+                    <div class="comment-user">
+                        <div class="comment-avatar">
+                            <%= comment.author.username.charAt(0).toUpperCase() %>
+                        </div>
+
+                        <strong>
+                            <a href="/user/<%= comment.author.id._id %>">
+                                <%= comment.author.username %>
+                            </a>
+                        </strong>
+                    </div>
+
+                    <p class="comment-message"><%= comment.post %></p>
+
+                    <% if(comment.replies && comment.replies.length > 0){ %>
+
+                        <div class="modern-replies">
+
+                            <% comment.replies.forEach(function(reply){ %>
+
+                                <div id="reply-<%= reply._id %>" class="modern-reply-card">
+
+                                    <strong>
+                                        <a href="/user/<%= reply.author.id %>">
+                                            <%= reply.author.username %>
+                                        </a>
+                                    </strong>
+
+                                    <p><%= reply.post %></p>
+
+                                    <% if(currentUser && (reply.author.id.equals(currentUser._id) || currentUser.isAdmin)){ %>
+
+                                        <div class="comment-actions">
+
+                                            <a href="/<%= detailed.category %>/<%= detailed.id %>/comment/<%= comment._id %>/reply/<%= reply._id %>/edit">
+                                                Edit
+                                            </a>
+
+                                            <form action="/<%= detailed.category %>/<%= detailed.id %>/comment/<%= comment._id %>/reply/<%= reply._id %>?_method=delete" method="POST">
+                                                <button type="submit">Delete</button>
+                                            </form>
+
+                                        </div>
+
+                                    <% } %>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } %>
+
+                    <div class="comment-footer">
+
+                        <a class="reply-comment-btn" href="/<%= detailed.category %>/<%= detailed.id %>/comment/<%= comment._id %>/reply">
+                            Reply to Comment
+                        </a>
+
+                        <% if(currentUser && (comment.author.id.equals(currentUser._id) || currentUser.isAdmin)){ %>
+
+                            <div class="comment-actions">
+
+                                <a href="/<%= detailed.category %>/<%= detailed.id %>/comment/<%= comment._id %>/edit">
+                                    Edit
+                                </a>
+
+                                <form action="/<%= detailed.category %>/<%= detailed.id %>/comment/<%= comment._id %>?_method=delete" method="POST">
+                                    <button type="submit">Delete</button>
+                                </form>
+
+                            </div>
+
+                        <% } %>
+
+                    </div>
+
+                </article>
+
+            <% }) %>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<script>
+    const productSlides = document.querySelectorAll(".product-slide");
+    const galleryDots = document.querySelectorAll(".gallery-dot");
+
+    let currentSlide = 0;
+
+    function changeSlide(n) {
+
+        if (!productSlides.length) return;
+
+        productSlides[currentSlide].classList.remove("active");
+        galleryDots[currentSlide]?.classList.remove("active");
+
+        currentSlide = (n + productSlides.length) % productSlides.length;
+
+        productSlides[currentSlide].classList.add("active");
+        galleryDots[currentSlide]?.classList.add("active");
+    }
+</script>
+
 <%- include("./partials/footer") %>
