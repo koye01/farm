@@ -1,0 +1,536 @@
+
+/* ==========================================
+   FARMGATE NIGERIA - CHEF SERVICES PAGE
+   Modern responsive marketplace design
+========================================== */
+
+.category {
+    width: min(1200px, 94%);
+    margin: 25px auto 40px;
+    padding: 25px;
+    background: #ffffff;
+    color: #344238;
+    border: 1px solid #e5ece5;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(25, 60, 35, 0.07);
+    text-align: left;
+    line-height: 1.8;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   INTRODUCTION / HERO SECTION
+========================================== */
+
+.category > .aboutHead {
+    background: linear-gradient(135deg, #124c2c, #27834b);
+    color: #ffffff;
+    padding: 20px;
+    margin: -25px -25px 0;
+    border-radius: 17px 17px 0 0;
+    box-shadow: none;
+    text-align: center;
+    font-size: clamp(19px, 3vw, 27px);
+    line-height: 1.5;
+}
+
+.category > .chef {
+    width: calc(100% + 50px);
+    height: 320px;
+    margin: 0 -25px 20px;
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.25)
+        ),
+        url("/pics/chef.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+}
+
+.category > p {
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 0 10px;
+    color: #46554a;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* ==========================================
+   MAIN INFORMATION SECTION
+========================================== */
+
+.category > .category {
+    width: 100%;
+    max-width: none;
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fbf7;
+    border: 1px solid #e7eee5;
+    border-radius: 14px;
+    box-shadow: none;
+    text-align: left;
+}
+
+/* Section headings */
+
+.category > .category .aboutHead,
+.category > .category h2 {
+    position: relative;
+    margin: 30px 0 15px;
+    padding: 0 0 10px 14px;
+    color: #176337;
+    background: transparent;
+    border: none;
+    border-left: 4px solid #36a269;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: clamp(19px, 2.5vw, 23px);
+    line-height: 1.5;
+}
+
+.category > .category h1.aboutHead {
+    margin-top: 0;
+    font-size: clamp(21px, 3vw, 28px);
+}
+
+.category > .category h3 {
+    margin: 18px 0 10px;
+    color: #3d6049;
+    font-size: 17px;
+}
+
+.category > .category p {
+    margin: 12px 0 18px;
+    color: #4a554c;
+    font-size: 15.5px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* ==========================================
+   LISTS
+========================================== */
+
+.category > .category ul,
+.category > .category ol {
+    margin: 15px 0 25px;
+    padding-left: 35px;
+}
+
+.category > .category li {
+    margin: 9px 0;
+    padding-left: 5px;
+    color: #455449;
+    line-height: 1.8;
+}
+
+.category > .category ul li::marker {
+    color: #279456;
+}
+
+.category > .category ol li::marker {
+    color: #21814a;
+    font-weight: bold;
+}
+
+/* FAQ styling */
+
+.category > .category ol li b {
+    color: #176337;
+    font-size: 15.5px;
+}
+
+.category > .category ol li {
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e7eee7;
+    border-radius: 9px;
+}
+
+/* Admin link */
+
+.category > .category a {
+    color: #168348;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category > .category a:hover {
+    color: #0b542c;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   ADD NEW CHEF BUTTON
+========================================== */
+
+.category > .add-new {
+    margin: 35px 0 25px;
+    padding: 22px;
+    background: linear-gradient(135deg, #eaf6ed, #f6fbf5);
+    border: 1px solid #d7eadb;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.category > .add-new button {
+    padding: 13px 30px;
+    background: #19834a;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(25, 131, 74, 0.2);
+    transition: all 0.25s ease;
+}
+
+.category > .add-new button a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.category > .add-new button:hover {
+    background: #105f34;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(25, 131, 74, 0.25);
+}
+
+.category > .add-new p {
+    margin-top: 12px;
+    color: #52675a;
+    font-size: 15px;
+}
+
+/* ==========================================
+   CHEF PRODUCT GRID
+========================================== */
+
+.category > .general-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin: 25px 0 40px;
+    text-align: left;
+}
+
+/* Chef cards */
+
+.category > .general-content .content {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e4ebe4;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category > .general-content .content:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.category > .general-content .content a {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+}
+
+/* Chef images */
+
+.category > .general-content .content img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    margin: 0;
+    padding: 0;
+    transition: transform 0.4s ease;
+}
+
+.category > .general-content .content:hover img {
+    transform: scale(1.04);
+}
+
+/* Chef information */
+
+.category > .general-content .content-desc {
+    padding: 18px;
+    margin: 0;
+    width: 100%;
+    min-height: 150px;
+    background: #ffffff;
+    color: #35453a;
+    text-align: left;
+}
+
+.category > .general-content .content-desc h1 {
+    margin-bottom: 12px;
+    color: #176337;
+    font-size: 20px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.category > .general-content .content-desc p {
+    margin: 8px 0;
+    color: #5a665d;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.category > .general-content .content-desc p:last-child {
+    color: #168348;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* See more button */
+
+.category > .general-content .frontBtn {
+    display: block;
+    width: 100%;
+    height: 45px;
+    margin: 0;
+    padding: 10px;
+    background: #176337;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.category > .general-content .content:hover .frontBtn {
+    background: #229653;
+}
+
+/* No chefs available */
+
+.category > .general-content .no-products {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    background: #f4f9f4;
+    border: 1px dashed #9cbea3;
+    border-radius: 12px;
+    text-align: center;
+    color: #54705a;
+    font-size: 16px;
+}
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.category > .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 35px auto 15px;
+    padding: 15px;
+}
+
+.category > .pagination .page-btn,
+.category > .pagination .page-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border: 1px solid #dce7dd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #176337;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.category > .pagination .page-btn {
+    background: #176337;
+    border-color: #176337;
+    color: #ffffff;
+}
+
+.category > .pagination .page-number.active {
+    background: #229653;
+    border-color: #229653;
+    color: #ffffff;
+}
+
+.category > .pagination .page-number:hover {
+    background: #e7f5e9;
+    border-color: #229653;
+}
+
+.category > .pagination .page-btn:hover {
+    background: #104a29;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESPONSIVE TABLET DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .category > .general-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .category > .chef {
+        height: 270px;
+    }
+
+    .category > .general-content .content img {
+        height: 210px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .category {
+        width: 94%;
+        margin: 15px auto 25px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .category > .aboutHead {
+        margin: -16px -16px 0;
+        padding: 18px 12px;
+        font-size: 19px;
+        border-radius: 11px 11px 0 0;
+    }
+
+    .category > .chef {
+        width: calc(100% + 32px);
+        height: 210px;
+        margin: 0 -16px 15px;
+        background-position: center;
+    }
+
+    .category > p {
+        font-size: 14px;
+        text-align: left;
+        padding: 0;
+    }
+
+    .category > .category {
+        padding: 17px;
+        margin: 22px 0;
+    }
+
+    .category > .category .aboutHead,
+    .category > .category h2 {
+        font-size: 19px;
+        margin-top: 24px;
+    }
+
+    .category > .category p {
+        font-size: 14px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    .category > .category ul,
+    .category > .category ol {
+        padding-left: 25px;
+    }
+
+    .category > .category li {
+        font-size: 14px;
+    }
+
+    .category > .add-new {
+        padding: 18px 12px;
+    }
+
+    .category > .add-new button {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .category > .general-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .category > .general-content .content {
+        max-width: 450px;
+        margin: auto;
+    }
+
+    .category > .general-content .content img {
+        height: 230px;
+    }
+
+    .category > .general-content .content-desc {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .category > .pagination {
+        gap: 6px;
+        padding: 10px 0;
+    }
+
+    .category > .pagination .page-btn,
+    .category > .pagination .page-number {
+        min-width: 35px;
+        min-height: 36px;
+        padding: 7px 11px;
+        font-size: 13px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .category *,
+    .category *::before,
+    .category *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.category > .add-new .upload-chef-btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #19834a;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.category > .add-new .upload-chef-btn:hover {
+    background: #105f34;
+    transform: translateY(-2px);
+}

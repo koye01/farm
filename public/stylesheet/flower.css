@@ -1,156 +1,267 @@
 
-/* HERO SECTION */
 
-.fg-flower-hero {
-    min-height: 380px;
+/* =========================================
+   FARMGATE AGROTRADING ENTERPRISE
+   FLOWERS & FLORICULTURE PAGE
+========================================= */
+
+.fg-flowers-page {
+    --fg-green: #17633d;
+    --fg-dark: #123d29;
+    --fg-light: #edf5ee;
+    --fg-gold: #d9aa48;
+    --fg-text: #34443a;
+    --fg-muted: #718077;
+    --fg-border: #e5ebe5;
+
+    width: 96%;
+    max-width: 1250px;
+    margin: 30px auto 55px;
+    color: var(--fg-text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.fg-flowers-page .fg-flower-hero {
+    min-height: 420px;
     display: flex;
     align-items: center;
-    padding: 45px;
-    border-radius: 18px;
+    padding: 55px;
+    border-radius: 22px;
     overflow: hidden;
+
     background:
-        linear-gradient(90deg, rgba(10, 45, 27, .88), rgba(10, 45, 27, .2)),
-        url("/pics/florist.jpg") center / cover no-repeat;
+        linear-gradient(
+            90deg,
+            rgba(9, 42, 26, .94) 0%,
+            rgba(9, 42, 26, .76) 48%,
+            rgba(9, 42, 26, .12) 100%
+        ),
+        url("/pics/flourist.jpg") center / cover no-repeat;
+
     color: white;
+    box-shadow: 0 12px 35px rgba(20, 60, 35, .12);
 }
 
 .fg-flower-hero-content {
-    max-width: 600px;
+    max-width: 620px;
 }
 
 .fg-flower-eyebrow,
 .fg-section-heading span,
 .fg-feature-label {
-    color: #d8a83d;
+    display: inline-block;
+    color: var(--fg-gold);
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
 }
 
 .fg-flower-hero h1 {
-    font-size: clamp(30px, 4vw, 45px);
-    margin: 15px 0;
-    color: white;
+    color: #fff;
+    font-size: clamp(32px, 4.5vw, 50px);
+    line-height: 1.2;
+    margin: 17px 0;
+    font-weight: 800;
 }
 
 .fg-flower-hero p {
+    max-width: 540px;
     color: #f0f5ef;
     font-size: 16px;
+    line-height: 1.9;
 }
 
 .fg-hero-button,
 .fg-upload-button {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 12px 22px;
-    border-radius: 7px;
-    background: #e7b64f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 13px 25px;
+    border-radius: 9px;
+    background: var(--fg-gold);
     color: #173d29;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
+    transition: .3s ease;
 }
 
-/* SECTION HEADINGS */
+.fg-hero-button:hover {
+    background: white;
+    color: var(--fg-dark);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
 .fg-section-heading {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+}
+
+.fg-section-heading span {
+    color: #a77c27;
 }
 
 .fg-section-heading h2 {
-    color: #185b38;
-    font-size: clamp(22px, 3vw, 30px);
+    color: var(--fg-green);
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.3;
     margin: 10px 0;
+    font-weight: 800;
 }
 
 .fg-section-heading p {
-    max-width: 750px;
-    margin: auto;
+    max-width: 760px;
+    margin: 0 auto;
+    color: var(--fg-muted);
 }
 
-/* GENERAL SECTIONS */
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.fg-flower-intro {
+    padding: 35px 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.fg-flower-intro > p {
+    max-width: 900px;
+    margin: 15px auto;
+    color: var(--fg-text);
+}
+
+/* =========================================
+   GENERAL CONTENT SECTIONS
+========================================= */
 
 .fg-flower-section,
 .fg-flower-feature,
 .fg-flower-faq,
 .fg-flower-marketplace {
-    background: white;
-    padding: 30px;
-    margin: 25px 0;
-    border-radius: 15px;
-    border: 1px solid #e4ebe5;
+    background: #fff;
+    padding: 35px;
+    margin: 28px 0;
+    border-radius: 18px;
+    border: 1px solid var(--fg-border);
+    box-shadow: 0 5px 20px rgba(25, 65, 38, .045);
 }
 
 .fg-flower-section > h3 {
-    color: #17643e;
-    margin-top: 22px;
+    color: var(--fg-green);
+    margin-top: 25px;
 }
 
-.fg-flower-section ul {
-    padding-left: 25px;
+.fg-flower-section p,
+.fg-flower-feature p {
+    color: var(--fg-text);
 }
 
-.fg-flower-section li {
-    margin: 8px 0;
+.fg-flower-section ul,
+.fg-flower-feature ul {
+    padding-left: 23px;
 }
 
-/* ARTIFICIAL FLOWERS */
+.fg-flower-section li,
+.fg-flower-feature li {
+    margin: 9px 0;
+}
+
+/* =========================================
+   ARTIFICIAL FLOWERS FEATURE
+========================================= */
 
 .fg-flower-feature {
-    background: #edf6ef;
-    border-left: 5px solid #278451;
+    background: linear-gradient(135deg, #edf6ee, #f8faf6);
+    border: 1px solid #dceadd;
+    border-left: 5px solid var(--fg-green);
 }
 
 .fg-flower-feature h2 {
-    color: #185b38;
-    font-size: 27px;
+    color: var(--fg-green);
+    font-size: clamp(24px, 3vw, 31px);
 }
 
 .fg-flower-feature h3 {
-    color: #185b38;
+    color: var(--fg-green);
 }
 
-/* FLOWER SPECIALTIES */
+/* =========================================
+   NATURAL FLOWER SPECIALTIES
+========================================= */
 
 .fg-flower-specialties {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
 }
 
 .fg-specialty-card {
-    padding: 20px;
-    background: #f3f8f3;
-    border-radius: 10px;
-    border: 1px solid #dceade;
+    padding: 23px;
+    background: #f7faf7;
+    border: 1px solid #e0eae1;
+    border-radius: 13px;
+    transition: .3s ease;
+}
+
+.fg-specialty-card:hover {
+    background: #edf6ee;
+    border-color: #b8d4bd;
+    transform: translateY(-4px);
 }
 
 .fg-specialty-card h3 {
-    color: #17643e;
+    color: var(--fg-green);
     margin: 0 0 8px;
 }
 
 .fg-specialty-card p {
     margin: 0;
+    color: var(--fg-muted);
 }
 
-/* FAQ */
+/* =========================================
+   FAQ
+========================================= */
 
 .fg-faq-item {
-    padding: 18px;
-    margin: 15px 0;
-    background: #f5faf6;
-    border-radius: 9px;
+    padding: 22px;
+    margin: 16px 0;
+    background: #f7faf7;
+    border: 1px solid #e8eee8;
+    border-radius: 12px;
 }
 
 .fg-faq-item h3 {
-    color: #17643e;
+    color: var(--fg-green);
     font-size: 17px;
-    margin-bottom: 10px;
+    margin: 0 0 12px;
 }
 
-/* MARKETPLACE UPLOAD */
+.fg-faq-item p {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   MARKETPLACE SECTION
+========================================= */
+
+.fg-flower-marketplace {
+    background: #f9fbf9;
+    padding: 38px 30px;
+}
 
 .fg-flower-upload {
     display: flex;
@@ -158,78 +269,277 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 22px;
-    margin-bottom: 25px;
-    background: #edf6ef;
-    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    background: linear-gradient(120deg, #eaf4eb, #f4f8f1);
+    border: 1px solid #dce9dc;
+    border-radius: 15px;
 }
 
 .fg-flower-upload h3 {
-    color: #185b38;
+    color: var(--fg-green);
+    margin: 0 0 5px;
 }
 
 .fg-flower-upload p {
-    margin-bottom: 0;
+    margin: 0;
+    color: var(--fg-muted);
 }
 
 .fg-upload-button {
-    margin-top: 0;
-    background: #1d7045;
+    margin: 0;
+    background: var(--fg-green);
     color: white;
+    white-space: nowrap;
+}
+
+.fg-upload-button:hover {
+    background: var(--fg-dark);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   MODERN PRODUCT GALLERY
+========================================= */
+
+.fg-flowers-page .general-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    margin-top: 25px;
+}
+
+/* PRODUCT CARD */
+
+.fg-flowers-page .general-content .content {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e7ece7;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(20, 55, 32, .06);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.fg-flowers-page .general-content .content:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 32px rgba(20, 55, 32, .13);
+    border-color: #cbdccc;
+}
+
+/* PRODUCT LINK */
+
+.fg-flowers-page .general-content .content > a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
 }
 
 /* PRODUCT IMAGE */
 
 .fg-flowers-page .fg-product-image {
     width: 100%;
-    height: 230px;
+    height: 260px;
+    position: relative;
     overflow: hidden;
-    background: #f1f5f1;
+    background: #edf2ed;
 }
 
 .fg-flowers-page .fg-product-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform .55s ease;
+}
+
+.fg-flowers-page .content:hover .fg-product-image img {
+    transform: scale(1.08);
+}
+
+/* PRODUCT INFORMATION */
+
+.fg-flowers-page .content-desc {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 19px 12px;
+}
+
+.fg-flowers-page .content-desc h3 {
+    color: var(--fg-dark);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.fg-flowers-page .content-desc h3:hover {
+    color: var(--fg-green);
 }
 
 .fg-flowers-page .fg-product-description {
+    color: #738078;
+    font-size: 14px;
+    line-height: 1.7;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    margin: 0 0 13px;
 }
 
 .fg-flowers-page .fg-product-price {
-    color: #17643e;
-    font-weight: 700;
-    font-size: 19px;
+    color: var(--fg-green);
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: auto;
+    margin-bottom: 10px;
 }
+
+/* VIEW PRODUCT BUTTON */
 
 .fg-flowers-page .frontBtn {
+    display: block;
     text-align: center;
+    margin: 0 19px 20px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    background: #edf5ee;
+    color: var(--fg-green);
+    font-size: 14px;
+    font-weight: 800;
+    transition: .3s ease;
 }
 
-/* EMPTY STATE */
+.fg-flowers-page .content:hover .frontBtn {
+    background: var(--fg-green);
+    color: white;
+}
+
+/* =========================================
+   EMPTY PRODUCT GALLERY
+========================================= */
+
+.fg-flowers-page .no-products {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #cbdaca;
+    border-radius: 15px;
+}
+
+.fg-flowers-page .no-products h3 {
+    color: var(--fg-green);
+    font-size: 23px;
+}
+
+.fg-flowers-page .no-products p {
+    color: var(--fg-muted);
+}
 
 .fg-flowers-page .no-products a {
-    color: #17643e;
-    font-weight: 700;
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--fg-green);
+    font-weight: 800;
 }
 
-/* MOBILE */
+/* =========================================
+   PAGINATION
+========================================= */
+
+.fg-flowers-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 35px 0 10px;
+}
+
+.fg-flowers-page .pagination a {
+    min-width: 40px;
+    padding: 9px 14px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--fg-green);
+    background: white;
+    border: 1px solid #dce7dd;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.fg-flowers-page .pagination a:hover,
+.fg-flowers-page .pagination a.active {
+    color: white;
+    background: var(--fg-green);
+    border-color: var(--fg-green);
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .fg-flowers-page .general-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .fg-flowers-page .fg-product-image {
+        height: 230px;
+    }
+
+    .fg-flower-hero {
+        padding: 40px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 600px) {
-    .fg-flower-hero {
-        min-height: 300px;
-        padding: 25px 18px;
+
+    .fg-flowers-page {
+        width: 94%;
+        margin-top: 18px;
+    }
+
+    .fg-flowers-page .fg-flower-hero {
+        min-height: 340px;
+        padding: 30px 20px;
+        border-radius: 14px;
+        background-position: center;
+    }
+
+    .fg-flower-hero h1 {
+        font-size: 32px;
+    }
+
+    .fg-flower-hero p {
+        font-size: 14px;
     }
 
     .fg-flower-section,
     .fg-flower-feature,
     .fg-flower-faq,
     .fg-flower-marketplace {
-        padding: 20px 16px;
+        padding: 24px 17px;
+        margin: 20px 0;
+        border-radius: 13px;
+    }
+
+    .fg-flower-intro {
+        padding: 25px 10px;
     }
 
     .fg-flower-specialties {
@@ -239,5 +549,51 @@
     .fg-flower-upload {
         flex-direction: column;
         align-items: flex-start;
+        padding: 20px;
+    }
+
+    .fg-flowers-page .general-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .fg-flowers-page .fg-product-image {
+        height: 165px;
+    }
+
+    .fg-flowers-page .content-desc {
+        padding: 13px 11px 8px;
+    }
+
+    .fg-flowers-page .content-desc h3 {
+        font-size: 15px;
+    }
+
+    .fg-flowers-page .fg-product-description {
+        font-size: 12px;
+        -webkit-line-clamp: 2;
+    }
+
+    .fg-flowers-page .fg-product-price {
+        font-size: 17px;
+    }
+
+    .fg-flowers-page .frontBtn {
+        margin: 0 10px 12px;
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 380px) {
+
+    .fg-flowers-page .general-content {
+        grid-template-columns: 1fr;
+    }
+
+    .fg-flowers-page .fg-product-image {
+        height: 230px;
     }
 }

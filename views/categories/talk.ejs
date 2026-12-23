@@ -1,4 +1,5 @@
 <%- include("../partials/header")%>
+<link rel="stylesheet" href="/stylesheet/talk.css">
 <head>
     <meta charset="utf-8">
     <title>Agricultural Talk – Engage, Learn & Connect | Farmgate Nigeria</title>
@@ -57,105 +58,403 @@
 </head>
 
 
-<!-- <div class="categorycontainer"> -->
-<div class="category">
-    <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-        
-        <h1 class="aboutHead">Agricultural Talk</h1>
-        <div class="category">
-        <p>
-          Welcome to the Agricultural Talk section of Farmgate Nigeria, your go-to platform for insights, 
-          knowledge-sharing, and lively discussion on all things agriculture. Whether you are a farmer, 
-          agripreneur, horticulturist, beekeeper, or <a href="/livestocks">livestock manager,</a>  you’ll find value here.
-        </p>
-    <h3>What Is Agricultural Talk?</h3>
-    <p>
-      Agricultural Talk is more than just a forum: it's a community-driven space integrated into Farmgate’s 
-      marketplace. Here, users openly discuss current trends, challenges, and innovations across the 
-      agricultural value chain. You can:
-    </p>
-  <ul>
-    <li>Ask questions or share your experiences</li>
-    <li>Post up to three images to illustrate your scenario</li>
-    <li>Connect with other farmers, experts, and buyers in the comments</li>
-  </ul>
-  <h3>Branches of Agriculture You Can Engage In</h3>
-  Here are some of the key areas you can explore or contribute to in Agricultural Talk:
-  <b>Crop Science & Agronomy:</b> (Best crop varieties for Nigerian soil), (Soil fertility, fertilization, 
-  and nutrient management), (Pest, weed, and disease control), (Climate-smart and sustainable farming 
-  techniques), (<a href="/flowers">Floriculture</a> & Horticulture), <a href="/flowers">(Growing ornamentals, flowers,</a>
-    and nursery plants), (Landscape design, greenhouse management, and propagation), 
-    (Urban gardening, vertical farming, and hydroponics),
-  <b>Apiculture (Beekeeping):</b>, Beehive set‑up & management, Honey production and harvesting best practices,
-  (Bee health, pollination, and environmental factors), <b>Livestock & Animal Husbandry:</b> 
-  (Poultry, cattle, goats, and other farm animals), (Animal nutrition, breeding, and welfare), 
-  Disease prevention and veterinary care, <b>Aquaculture & Fisheries:</b> Fish farming systems(ponds, tanks, cages),
-  (Water quality, feed management, and fish health), Harvesting strategies and market access, 
-  <b>Soil Science & Agroecology:</b> Soil conservation and erosion control, Organic farming and regenerative 
-  agriculture, Agroforestry and sustainable land use <b>Farm Business & Market Trends:</b>Farm-to-market economics,
-  (Farmgate pricing, supply chain, and logistics), Policy, technology, and innovation in 
-  Nigerian agriculture.
 
-  <h3 class="aboutHead">How to Participate</h3>
-  <ul>
-    <li>Log in to your Farmgate Nigeria account (or sign up if you don’t have one).</li>
-    <li>Navigate to Agricultural Talk from the main menu.</li>
-    <li>click the "contribute button"</li>
-    <li>Upload up to three images to better explain your scenario.</li>
-    <li>Write a clear, detailed description of your question, situation, or insight.</li>
-    <li>Submit your post: other community members will respond with advice, suggestions, or feedback.</li>
-  </ul>
-  <h3 class="aboutHead">Why Join Agricultural Talk?</h3>
-  <ul>
-    <li>Learn from real farmers & experts: Tap into collective wisdom from across Nigeria.</li>
-    <li>Stay updated with trends: Be the first to hear about new agricultural technologies, market 
-      opportunities, and policy updates.</li>
-    <li>Grow your network: Build relationships with other farmers, buyers, and agribusinesses.</li>
-    <li>Make smarter decisions: Use the insights from discussions to improve your farm operations, 
-      whether in crops, livestock, or floriculture.</li>
-  </ul>
+<div class="ag-talk-page">
 
-  </div>
-            
+    <!-- HERO SECTION -->
+    <section class="talk-hero">
+        <div class="talk-hero-content">
+            <span class="talk-eyebrow">FARMING KNOWLEDGE • COMMUNITY • INNOVATION</span>
 
-    <div class="add-new">
-        <button><a href="/agricultural_talk/addnew">Click to contribute</a></button>
-        <p>Matters arising in the field of Agricultural Sciences</p>
-    </div>
-            
-    </p>
+            <h1>Agricultural Talk</h1>
 
-    <div class="general-content">
-    <%Agricultural_talk.forEach(function(talk){%>
-        <div class="content">
-            <a href="/agricultural_talk/<%=talk._id%>">
-                <img height="auto" width="100%" src="<%= talk.image[0].url%>" alt="lively discussion about <%=talk.name%>"/>
-                <div class="content-desc">
-                    <h3 class="profile">matters arising on <%=talk.name%></h3>
-                    <p><%=talk.description.substring(0, 600)+ "..."%></p>
-                </div>
-                <button class="frontBtn">See more</button>
+            <p>
+                Share agricultural knowledge, exchange practical experiences
+                and connect with farmers, experts and agribusiness professionals
+                across Nigeria.
+            </p>
+
+            <a href="/agricultural_talk/addnew" class="talk-hero-btn">
+                Start a Discussion <span>→</span>
             </a>
-            
         </div>
-        
-    <%})%>
-</div>
-<div class="pagination">
-            <% if (currentPage > 1) { %>
-                <a href="/talk?page=<%= currentPage - 1 %>" class="page-btn">Previous</a>
-            <% } %>
+    </section>
 
-            <% for (let i = 1; i <= totalPages; i++) { %>
-                <a href="/talk?page=<%= i %>" 
-                  class="page-number <%= i === currentPage ? 'active' : '' %>">
-                    <%= i %>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="talk-intro">
+
+        <div class="talk-intro-text">
+            <span class="talk-label">WELCOME TO OUR COMMUNITY</span>
+
+            <h2>Where Agricultural Ideas Grow</h2>
+
+            <p>
+                Welcome to Agricultural Talk, a knowledge-sharing community
+                of Farmgate Agrotrading Enterprise. It provides a space for
+                farmers, agripreneurs, horticulturists, beekeepers and
+                livestock managers to exchange ideas and discuss developments
+                across the agricultural sector.
+            </p>
+
+            <p>
+                Whether you need practical farming advice, want to share
+                your experience or explore innovative agricultural practices,
+                you can connect with people who understand your interests.
+            </p>
+        </div>
+
+        <div class="talk-intro-highlight">
+            <div class="talk-highlight-icon">🌱</div>
+            <h3>Knowledge Sharing for Better Agriculture</h3>
+            <p>
+                Learn from practical experiences, ask questions,
+                exchange ideas and discover better approaches to farming.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- WHAT USERS CAN DO -->
+    <section class="talk-activities">
+
+        <div class="talk-section-heading">
+            <span class="talk-label">JOIN THE CONVERSATION</span>
+            <h2>What Can You Do Here?</h2>
+            <p>
+                Agricultural Talk gives you the opportunity to participate
+                in meaningful agricultural discussions.
+            </p>
+        </div>
+
+        <div class="talk-activity-grid">
+
+            <div class="talk-activity-card">
+                <span class="activity-icon">💬</span>
+                <h3>Ask Questions</h3>
+                <p>
+                    Seek solutions to farming challenges and get
+                    feedback from other community members.
+                </p>
+            </div>
+
+            <div class="talk-activity-card">
+                <span class="activity-icon">📸</span>
+                <h3>Share Experiences</h3>
+                <p>
+                    Upload up to three images to illustrate your
+                    farming activities, challenges or discoveries.
+                </p>
+            </div>
+
+            <div class="talk-activity-card">
+                <span class="activity-icon">🤝</span>
+                <h3>Connect with Others</h3>
+                <p>
+                    Interact with farmers, agricultural professionals,
+                    buyers and agribusiness enthusiasts.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AGRICULTURAL TOPICS -->
+    <section class="talk-topics">
+
+        <div class="talk-section-heading">
+            <span class="talk-label">EXPLORE AGRICULTURE</span>
+            <h2>Areas of Discussion</h2>
+            <p>
+                Explore different branches of agriculture and contribute
+                your knowledge and experience.
+            </p>
+        </div>
+
+        <div class="talk-topic-grid">
+
+            <article class="talk-topic-card">
+                <span>🌾</span>
+                <h3>Crop Science & Agronomy</h3>
+                <p>
+                    Crop varieties, soil fertility, fertilisation,
+                    pest and disease management, climate-smart farming,
+                    horticulture, floriculture and greenhouse production.
+                </p>
+                <a href="/flowers">Explore Horticulture →</a>
+            </article>
+
+            <article class="talk-topic-card">
+                <span>🐝</span>
+                <h3>Apiculture & Beekeeping</h3>
+                <p>
+                    Beehive management, honey production, harvesting,
+                    bee health, pollination and sustainable beekeeping.
+                </p>
+            </article>
+
+            <article class="talk-topic-card">
+                <span>🐄</span>
+                <h3>Livestock & Animal Husbandry</h3>
+                <p>
+                    Poultry, cattle, goats, animal nutrition, breeding,
+                    disease prevention, veterinary care and animal welfare.
+                </p>
+                <a href="/livestocks">Explore Livestock →</a>
+            </article>
+
+            <article class="talk-topic-card">
+                <span>🐟</span>
+                <h3>Aquaculture & Fisheries</h3>
+                <p>
+                    Fish farming systems, pond management, water quality,
+                    fish nutrition, disease prevention and marketing.
+                </p>
+            </article>
+
+            <article class="talk-topic-card">
+                <span>🌱</span>
+                <h3>Soil Science & Agroecology</h3>
+                <p>
+                    Soil conservation, organic farming, regenerative
+                    agriculture, agroforestry and sustainable land use.
+                </p>
+            </article>
+
+            <article class="talk-topic-card">
+                <span>📊</span>
+                <h3>Farm Business & Agribusiness</h3>
+                <p>
+                    Agricultural marketing, farmgate pricing,
+                    supply chains, logistics, technology and
+                    emerging market opportunities.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW TO PARTICIPATE -->
+    <section class="talk-how">
+
+        <div class="talk-section-heading">
+            <span class="talk-label">GET INVOLVED</span>
+            <h2>How to Participate</h2>
+            <p>Joining the conversation is simple.</p>
+        </div>
+
+        <div class="talk-steps">
+
+            <div class="talk-step">
+                <span>01</span>
+                <div>
+                    <h3>Create an Account</h3>
+                    <p>Log in to your Farmgate account or sign up as a new user.</p>
+                </div>
+            </div>
+
+            <div class="talk-step">
+                <span>02</span>
+                <div>
+                    <h3>Visit Agricultural Talk</h3>
+                    <p>Navigate to the Agricultural Talk section from the main menu.</p>
+                </div>
+            </div>
+
+            <div class="talk-step">
+                <span>03</span>
+                <div>
+                    <h3>Share Your Contribution</h3>
+                    <p>Click the contribution button, write your discussion and upload up to three images.</p>
+                </div>
+            </div>
+
+            <div class="talk-step">
+                <span>04</span>
+                <div>
+                    <h3>Engage with the Community</h3>
+                    <p>Publish your contribution and interact with other members through comments and discussions.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BENEFITS SECTION -->
+    <section class="talk-benefits">
+
+        <div class="talk-section-heading">
+            <span class="talk-label">WHY JOIN US?</span>
+            <h2>Grow Through Knowledge and Collaboration</h2>
+        </div>
+
+        <div class="talk-benefit-grid">
+
+            <div>
+                <h3>📚 Learn from Experience</h3>
+                <p>Gain practical insights from farmers and agricultural professionals.</p>
+            </div>
+
+            <div>
+                <h3>🚀 Discover Innovations</h3>
+                <p>Explore emerging technologies, farming methods and market developments.</p>
+            </div>
+
+            <div>
+                <h3>🌍 Expand Your Network</h3>
+                <p>Build connections with agricultural stakeholders and agribusinesses.</p>
+            </div>
+
+            <div>
+                <h3>💡 Make Better Decisions</h3>
+                <p>Use shared knowledge to improve agricultural productivity and business decisions.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTRIBUTION CTA -->
+    <section class="talk-contribute">
+
+        <h2>Your Experience Can Help Another Farmer</h2>
+
+        <p>
+            Have a question, discovery, farming challenge or innovative idea?
+            Share it with the Farmgate agricultural community.
+        </p>
+
+        <a href="/agricultural_talk/addnew">
+            Contribute to Agricultural Talk →
+        </a>
+
+    </section>
+
+
+    <!-- DISCUSSION GALLERY -->
+    <section class="talk-gallery">
+
+        <div class="talk-section-heading">
+            <span class="talk-label">COMMUNITY DISCUSSIONS</span>
+            <h2>Explore Recent Agricultural Discussions</h2>
+            <p>
+                Discover ideas, experiences and conversations shared
+                by members of the agricultural community.
+            </p>
+        </div>
+
+        <div class="talk-gallery-grid">
+
+            <% Agricultural_talk.forEach(function(talk) { %>
+
+                <article class="talk-card">
+
+                    <a href="/agricultural_talk/<%= talk._id %>"
+                       class="talk-card-link">
+
+                        <div class="talk-card-image">
+
+                            <% if (talk.image && talk.image.length > 0 && talk.image[0].url) { %>
+
+                                <img
+                                    src="<%= talk.image[0].url %>"
+                                    alt="Agricultural discussion about <%= talk.name %>"
+                                    loading="lazy"
+                                >
+
+                            <% } else { %>
+
+                                <img
+                                    src="/pics/Agrictalk.jpg"
+                                    alt="Agricultural Talk community discussion"
+                                    loading="lazy"
+                                >
+
+                            <% } %>
+
+                            <span class="talk-image-label">Community Talk</span>
+
+                        </div>
+
+                        <div class="talk-card-body">
+
+                            <h3><%= talk.name %></h3>
+
+                            <p>
+                                <%= talk.description
+                                    ? talk.description.substring(0, 220)
+                                    : "Explore this agricultural discussion and join the conversation." %><%= talk.description && talk.description.length > 220 ? "..." : "" %>
+                            </p>
+
+                            <span class="talk-read-more">
+                                Read Discussion <span>→</span>
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+            <% }) %>
+
+        </div>
+
+        <% if (!Agricultural_talk || Agricultural_talk.length === 0) { %>
+
+            <div class="talk-empty">
+                <span>🌱</span>
+                <h3>No discussions available yet</h3>
+                <p>Be the first to share an agricultural idea or experience.</p>
+                <a href="/agricultural_talk/addnew">Start a Discussion</a>
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- PAGINATION -->
+    <% if (totalPages > 1) { %>
+
+        <nav class="talk-pagination" aria-label="Discussion pages">
+
+            <% if (currentPage > 1) { %>
+                <a href="/talk?page=<%= currentPage - 1 %>"
+                   class="talk-page-btn">
+                    ← Previous
                 </a>
             <% } %>
 
-            <% if (currentPage < totalPages) { %>
-                <a href="/talk?page=<%= currentPage + 1 %>" class="page-btn">Next</a>
+            <% for (let i = 1; i <= totalPages; i++) { %>
+
+                <a href="/talk?page=<%= i %>"
+                   class="talk-page-number <%= i === currentPage ? 'active' : '' %>"
+                   <%= i === currentPage ? 'aria-current="page"' : '' %>>
+                    <%= i %>
+                </a>
+
             <% } %>
-        </div>
+
+            <% if (currentPage < totalPages) { %>
+                <a href="/talk?page=<%= currentPage + 1 %>"
+                   class="talk-page-btn">
+                    Next →
+                </a>
+            <% } %>
+
+        </nav>
+
+    <% } %>
+
 </div>
+
 <%- include("../partials/footer") %>
