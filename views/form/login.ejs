@@ -1,21 +1,90 @@
+
 <%- include("../partials/header") %>
-<h1>login page</h1>
+
+<link rel="stylesheet" href="/stylesheet/auth.css">
+
+<main class="auth-page auth-login">
+
+    <section class="auth-card login-card">
+
+        <div class="auth-heading">
+
+            <span class="auth-eyebrow">WELCOME BACK</span>
+
+            <h1>Login to Farmgate</h1>
+
+            <p>
+                Access your account and continue connecting
+                with the agricultural marketplace.
+            </p>
+
+        </div>
+
         <form action="/login" method="POST">
-            <div class="form-style">
-                <div class="form-set">
-                        <label><strong>Username</strong></label>
-                        <input type="text" name="username" placeholder="username or email">
-                        <label><strong>password</strong></label>
-                        <input id="tog" type="password" name="password" placeholder="password">
-                        <div class="show">
-                            <button>Submit</button>
-                            <button><a href="/forgot">forgot password</a></button><br>
-                            <button><a href="/register">sign-up</a></button>
-                        </div>
-                </div>
-                
+
+            <div class="auth-field">
+
+                <label for="username">Username or Email</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username or email"
+                    autocomplete="username"
+                    required>
+
             </div>
-            
+
+            <div class="auth-field">
+
+                <label for="tog">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="tog"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="tog"
+                        aria-label="Show password">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="auth-forgot">
+                <a href="/forgot">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login to Your Account
+                <span>→</span>
+            </button>
+
+            <div class="auth-divider">
+                <span>NEW TO FARMGATE?</span>
+            </div>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="/register">Create an account</a>
+            </p>
+
         </form>
-    
-<script src="/js/form.js"></script>
+
+    </section>
+
+</main>
+
+<script src="/js/auth.js"></script>
+

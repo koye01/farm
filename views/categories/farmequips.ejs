@@ -1,5 +1,5 @@
 <%- include("../partials/header")%>
-<head>
+<link rel="stylesheet" href="/stylesheet/farm-equips.css">
     <head>
     <!-- Primary Meta Tags -->
     <title>Farm Equipment for Sale | Connect Farmers to Global Markets</title>
@@ -14,14 +14,14 @@
     <meta property="og:url" content="https://farmgate.com.ng/farmequips">
     <meta property="og:title" content="Farm Equipment for Sale | Connect Farmers to Global Markets - Farmgate Nigeria">
     <meta property="og:description" content="Discover modern farm equipment and tools for sale at Farmgate Nigeria. Boost your farming business and connect with global markets today.">
-    <meta property="og:image" content="<%= image %>">>
+    <meta property="og:image" content="<%= image %>">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://farmgate.com.ng/farmequips">
     <meta property="twitter:title" content="Farm Equipment for Sale | Connect Farmers to Global Markets - Farmgate Nigeria">
     <meta property="twitter:description" content="Discover modern farm equipment and tools for sale at Farmgate Nigeria. Boost your farming business and connect with global markets today.">
-    <meta property="twitter:image" content="<%= image %>">>
+    <meta property="twitter:image" content="<%= image %>">
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -56,51 +56,153 @@
 
 </head>
 
-</head>
-<div class="category">
-            <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-            <div class="farmequips">   
-            </div>
-        
-            <h3 class="aboutHead">Farm Equipment</h3>
-    <div class="category">
-            The sale of farm equipment is rapidly emerging as a highly profitable business, particularly for 
-            those with strong access to and connections with the target market. At Farmgate Nigeria, our mission 
-            is to connect you with the ideal audience to drive your sales and business success.
-            Modern farmers no longer rely on traditional tools such as cutlasses and hoes. Thanks to advancements 
-            in agricultural technology, 21st-century farming now incorporates sophisticated tools, including watering 
-            drones, manual and automated weed removal devices, surveillance cameras, automated feeders and waterers, 
-            combined harvesters and planters, farm scooters, tricycles, and much more.
-            Additionally, agricultural biotechnology plays a crucial role in the evolution of modern farming. 
-            Today, farmers are utilizing <a href="/pets">pets and animals</a> to assist with livestock management, allowing for greater 
-            efficiency. Animals such as monkeys, donkeys, dogs, geese, ladybugs, and others help reduce the need 
-            for human labor, making farming operations more efficient and sustainable.
-            Showcase your available farm tools and equipment for sale, and let us help you reach your target 
-            audience, ensuring you make a significant impact in this thriving industry.
-    </div>
-    
-        <div class="add-new">
-            <button><a href="/farmequips/addnew">Upload new farm equipments</a></button>
-            <p>List of the available agrocommodities for sales</p>
+
+
+<main class="equipment-page">
+
+    <!-- HERO SECTION -->
+    <section class="equipment-hero">
+        <div class="equipment-hero-overlay">
+            <span class="equipment-tag">FARMGATE AGROTRADING ENTERPRISE</span>
+            <h1>Farm Equipment & Machinery</h1>
+            <p>
+                Discover quality agricultural tools, machinery and modern
+                farming solutions to improve productivity and efficiency.
+            </p>
+            <a href="#equipment-list" class="hero-btn">Explore Equipment</a>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="equipment-intro">
+
+        <div class="intro-heading">
+            <span class="section-label">MODERN AGRICULTURE</span>
+            <h2>Equip Your Farm for Greater Productivity</h2>
         </div>
 
-        <div class="general-content">
-        <%farmequips.forEach(function(equips){%>
-            <div class="content">
-                <a href="/farmequips/<%=equips._id%>">
-                    <img height="auto" width="100%" src="<%= equips.image[0].url%>" alt="<%=equips.name%> for sales"/>
-                    <div class="content-desc">
-                        <h1><%=equips.name%></h1>
-                        <p><%=equips.description%></p>
-                    </div>
-                    <button class="frontBtn">See more</button>
-                </a>
-                
+        <p>
+            Welcome to the Farm Equipment marketplace of
+            <strong>Farmgate Agrotrading Enterprise</strong>, where farmers,
+            agricultural businesses and equipment dealers connect to explore
+            modern farming solutions.
+        </p>
+
+        <p>
+            Agricultural technology continues to transform farming operations.
+            From basic farm tools to advanced machinery, the right equipment
+            can help farmers save time, reduce labour costs and improve
+            productivity.
+        </p>
+
+        <p>
+            Explore a variety of agricultural equipment, including tractors,
+            harvesters, planters, irrigation systems, water pumps, spraying
+            machines, weed removal equipment, farm motorcycles, tricycles,
+            automated feeders and other essential farming tools.
+        </p>
+
+        <p>
+            Whether you are starting a farm, expanding an existing agricultural
+            business or supplying farm machinery, Farmgate provides an
+            opportunity to showcase your products and connect with potential
+            buyers.
+        </p>
+
+        <a href="/pets" class="related-category">
+            Explore livestock and farm animals →
+        </a>
+
+    </section>
+
+    <!-- EQUIPMENT LISTING -->
+    <section class="equipment-listing" id="equipment-list">
+
+        <div class="listing-heading">
+            <div>
+                <span class="section-label">EXPLORE OUR MARKETPLACE</span>
+                <h2>Available Farm Equipment</h2>
+                <p>Browse agricultural tools and machinery listed by sellers.</p>
             </div>
-            
-        <%})%>
-    </div>
-</div>
+
+            <a href="/farmequips/addnew" class="upload-equipment-btn">
+                + Upload Equipment
+            </a>
+        </div>
+
+        <div class="equipment-grid">
+
+            <% if (farmequips && farmequips.length > 0) { %>
+
+                <% farmequips.forEach(function(equips) { %>
+
+                    <article class="equipment-card">
+
+                        <a href="/farmequips/<%= equips._id %>"
+                           class="equipment-card-link">
+
+                            <div class="equipment-image">
+
+                                <% if (equips.image && equips.image.length > 0 && equips.image[0].url) { %>
+
+                                    <img
+                                        src="<%= equips.image[0].url %>"
+                                        alt="<%= equips.name %> - Agricultural equipment available on Farmgate Agrotrading Enterprise"
+                                        loading="lazy"
+                                    >
+
+                                <% } else { %>
+
+                                    <div class="equipment-no-image">
+                                        <span>Image unavailable</span>
+                                    </div>
+
+                                <% } %>
+
+                            </div>
+
+                            <div class="equipment-card-content">
+
+                                <h3><%= equips.name %></h3>
+
+                                <p>
+                                    <%= equips.description %>
+                                </p>
+
+                                <span class="equipment-view-link">
+                                    View Equipment Details →
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </article>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="equipment-empty">
+                    <div class="empty-icon">🚜</div>
+                    <h3>No Equipment Listed Yet</h3>
+                    <p>
+                        There are currently no farm equipment listings.
+                        Be the first to showcase agricultural machinery
+                        and tools on our marketplace.
+                    </p>
+
+                    <a href="/farmequips/addnew" class="upload-equipment-btn">
+                        Upload Your First Equipment
+                    </a>
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+</main>
 
 <%- include("../partials/footer") %>
-    

@@ -1,46 +1,163 @@
+
 <%- include("../partials/header") %>
-<h2>user signup form</h2>
-<form id="form" action="/register" method="POST" enctype="multipart/form-data">
-    <div class="form-style" >
-        <div class="form-set">
-            <label>Prefered username</label>
-            <input type="text" name="username" placeholder="username">
-            <label>Fullname</label>
-            <input type="text" name="fullname" placeholder="fullname">
-            <label>profile picture</label>
-            <input type="file" name="image" placeholder="profile image" alt="user.image">
-            <label>Telephone</label>
-            <input type="text" name="phone" placeholder="phone number">
-            <label>profile's description</label>
-            <textarea type="text" name="description" placeholder="brief description about your profile"></textarea>
-            <label>Email</label>
-            <input type="email" name="email" placeholder="email">
-            <label>Pick any number between 01 and 1000</label>
-            <input type="number" name="secretCode" placeholder="pick any number">
-            <label>Password</label>
-            <input id="tog" type="password" name="password" placeholder="password">
-            <label>Password again</label>
-            <input id="tog2" type="password" name="password2" placeholder="password again">
-            <div class="show">
-                <!-- <input type="checkbox" onclick="Toggle()"><br>
-                <strong>show password</strong><br> -->
-                <button>submit</button>
-            </div>
-            
+
+<link rel="stylesheet" href="/stylesheet/auth.css">
+
+<main class="auth-page auth-signup">
+
+    <section class="auth-card">
+
+        <div class="auth-heading">
+            <span class="auth-eyebrow">JOIN OUR COMMUNITY</span>
+            <h1>Create Your Account</h1>
+            <p>
+                Join Farmgate Agrotrading Enterprise and connect
+                with buyers, sellers and agricultural opportunities.
+            </p>
         </div>
-        
-    </div>
-</form>
-<script src="/js/myjs.js"></script>
-<!-- <script src="/js/form.js"></script> -->
- <script>
-    function Toggle() {
-    var showpassword = document.getElementById("tog");
-    if (showpassword.type === "password") {
-        showpassword.type = "text";
-    } else {
-        showpassword.type = "password";
-    }
-}
- </script>
+
+        <form id="form"
+              action="/register"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="auth-form-grid">
+
+                <div class="auth-field">
+                    <label for="username">Preferred Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="phone">Telephone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="auth-field auth-full">
+                    <label for="image">Profile Picture</label>
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/*">
+                    <small>Upload a clear picture for your profile.</small>
+                </div>
+
+                <div class="auth-field auth-full">
+                    <label for="description">Profile Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Tell other members a little about yourself..."></textarea>
+                </div>
+
+                <div class="auth-field auth-full">
+                    <label for="secretCode">
+                        Pick Any Number Between 01 and 1000
+                    </label>
+                    <input
+                        type="number"
+                        id="secretCode"
+                        name="secretCode"
+                        min="1"
+                        max="1000"
+                        placeholder="Choose your secret number"
+                        required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="tog">Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="tog"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="tog"
+                                aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="tog2">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="tog2"
+                            name="password2"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="tog2"
+                                aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Create Account
+                <span>→</span>
+            </button>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </p>
+
+        </form>
+
+    </section>
+
+</main>
+
+
 <script src="/js/form.js"></script>
+<script src="/js/auth.js"></script>
