@@ -1,0 +1,599 @@
+
+/* =========================================
+   FARMGATE PET CATEGORY PAGE
+========================================= */
+
+.pet-page {
+    --pet-green: #287647;
+    --pet-dark: #173d2a;
+    --pet-light: #f2f8f2;
+    --pet-muted: #68776d;
+    --pet-border: #e3ebe4;
+
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 22px 65px;
+    color: #29372e;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.pet-page * {
+    box-sizing: border-box;
+}
+
+.pet-page a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.pet-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 390px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #173d2a, #367b4e);
+    color: #fff;
+    margin-bottom: 55px;
+}
+
+.pet-hero-content {
+    padding: 55px 40px;
+    align-self: center;
+}
+
+.pet-eyebrow,
+.pet-section-label {
+    display: inline-block;
+    color: var(--pet-green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.pet-eyebrow {
+    color: #d0ebd5;
+}
+
+.pet-hero h1 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 47px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    font-weight: 800;
+}
+
+.pet-hero-content > p {
+    color: #e3f0e6;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.pet-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pet-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.pet-btn-primary {
+    color: #fff;
+    background: var(--pet-green);
+}
+
+.pet-btn-primary:hover {
+    color: #fff;
+    background: #195b35;
+    transform: translateY(-2px);
+}
+
+.pet-hero .pet-btn-primary {
+    color: var(--pet-dark);
+    background: #fff;
+}
+
+.pet-hero .pet-btn-primary:hover {
+    background: #e7f3e9;
+}
+
+.pet-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.pet-btn-outline:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.pet-hero-image {
+    min-height: 390px;
+    align-self: stretch;
+    background:
+        linear-gradient(90deg, rgba(23,61,42,0.1), transparent),
+        url("/pics/pets.jpg") center/cover no-repeat;
+}
+
+/* INTRODUCTION */
+
+.pet-intro {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 65px;
+}
+
+.pet-intro-text h2,
+.pet-section-heading h2,
+.pet-audience-card h2,
+.pet-care-note h2,
+.pet-listing-heading h2 {
+    color: var(--pet-dark);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.25;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.pet-intro-text p,
+.pet-audience-card p,
+.pet-care-note p {
+    color: var(--pet-muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0 0 13px;
+}
+
+.pet-intro-highlight {
+    padding: 32px;
+    border: 1px solid var(--pet-border);
+    border-radius: 16px;
+    background: var(--pet-light);
+}
+
+.pet-highlight-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.pet-intro-highlight h3 {
+    color: var(--pet-dark);
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.pet-intro-highlight p {
+    color: var(--pet-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.pet-text-link {
+    display: inline-block;
+    color: var(--pet-green);
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.pet-text-link:hover {
+    color: var(--pet-dark);
+}
+
+/* PET CATEGORIES */
+
+.pet-categories {
+    margin-bottom: 65px;
+}
+
+.pet-section-heading {
+    max-width: 650px;
+    text-align: center;
+    margin: 0 auto 30px;
+}
+
+.pet-section-heading p,
+.pet-listing-heading p {
+    color: var(--pet-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.pet-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pet-category-card {
+    padding: 26px 20px;
+    border: 1px solid var(--pet-border);
+    border-radius: 14px;
+    background: #fff;
+    transition: 0.25s ease;
+}
+
+.pet-category-card:hover {
+    transform: translateY(-5px);
+    border-color: #b9d7c0;
+    box-shadow: 0 12px 28px rgba(23,61,42,0.09);
+}
+
+.pet-category-icon {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.pet-category-card h3 {
+    color: var(--pet-dark);
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.pet-category-card p {
+    color: var(--pet-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* BUYERS AND SELLERS */
+
+.pet-audience {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 55px;
+}
+
+.pet-audience-card {
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--pet-border);
+    background: var(--pet-light);
+}
+
+.pet-audience-card h2 {
+    font-size: 23px;
+}
+
+/* RESPONSIBLE PET OWNERSHIP */
+
+.pet-care-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 32px;
+    border-left: 5px solid var(--pet-green);
+    border-radius: 12px;
+    background: #f7faf6;
+    margin-bottom: 65px;
+}
+
+.pet-care-icon {
+    font-size: 38px;
+}
+
+.pet-care-note h2 {
+    font-size: 23px;
+}
+
+.pet-care-note p {
+    margin-bottom: 0;
+}
+
+/* PRODUCT LISTINGS */
+
+.pet-listings {
+    scroll-margin-top: 25px;
+}
+
+.pet-listing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.pet-listing-heading h2 {
+    margin-bottom: 8px;
+}
+
+.pet-listing-heading p {
+    margin: 0;
+}
+
+.pet-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pet-product-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--pet-border);
+    border-radius: 15px;
+    transition: 0.25s ease;
+}
+
+.pet-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(23,61,42,0.1);
+}
+
+.pet-product-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+}
+
+.pet-product-image {
+    width: 100%;
+    height: 235px;
+    overflow: hidden;
+    background: #edf4ed;
+}
+
+.pet-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.pet-product-card:hover .pet-product-image img {
+    transform: scale(1.06);
+}
+
+.pet-image-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--pet-muted);
+}
+
+.pet-image-placeholder span {
+    font-size: 44px;
+}
+
+.pet-image-placeholder p {
+    font-size: 12px;
+}
+
+.pet-product-details {
+    padding: 19px;
+}
+
+.pet-product-details h3 {
+    color: var(--pet-dark);
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.pet-product-description {
+    color: var(--pet-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.pet-product-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 13px;
+    border-top: 1px solid var(--pet-border);
+}
+
+.pet-product-price span {
+    color: var(--pet-muted);
+    font-size: 13px;
+}
+
+.pet-product-price strong {
+    color: var(--pet-green);
+    font-size: 19px;
+}
+
+.pet-see-more {
+    display: block;
+    margin-top: 17px;
+    color: var(--pet-green);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* EMPTY STATE */
+
+.pet-empty {
+    padding: 55px 25px;
+    text-align: center;
+    background: var(--pet-light);
+    border: 1px dashed #b9d5bf;
+    border-radius: 15px;
+}
+
+.pet-empty-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.pet-empty h3 {
+    color: var(--pet-dark);
+    font-size: 21px;
+}
+
+.pet-empty p {
+    max-width: 520px;
+    margin: 0 auto 22px;
+    color: var(--pet-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* PAGINATION */
+
+.pet-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.pet-page-btn,
+.pet-page-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid var(--pet-border);
+    border-radius: 7px;
+    color: var(--pet-dark);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.pet-page-btn:hover,
+.pet-page-number:hover {
+    background: var(--pet-light);
+    border-color: var(--pet-green);
+}
+
+.pet-page-number.active {
+    color: #fff;
+    background: var(--pet-green);
+    border-color: var(--pet-green);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .pet-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pet-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pet-hero {
+        grid-template-columns: 1fr 0.8fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .pet-page {
+        padding: 15px 14px 45px;
+    }
+
+    .pet-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-hero-content {
+        padding: 38px 25px;
+    }
+
+    .pet-hero-image {
+        min-height: 230px;
+        grid-row: 1;
+    }
+
+    .pet-intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 45px;
+    }
+
+    .pet-audience {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-listing-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pet-care-note {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pet-category-grid,
+    .pet-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-hero h1 {
+        font-size: 30px;
+    }
+
+    .pet-hero-actions {
+        flex-direction: column;
+    }
+
+    .pet-hero-actions .pet-btn {
+        width: 100%;
+    }
+
+    .pet-product-image {
+        height: 235px;
+    }
+
+    .pet-audience-card {
+        padding: 24px;
+    }
+
+    .pet-care-note {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pet-page *,
+    .pet-page *::before,
+    .pet-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

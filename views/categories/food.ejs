@@ -1,9 +1,10 @@
 <%- include("../partials/header")%>
+<link rel="stylesheet" href="/stylesheet/feed.css">
 <head>
     <!-- Basic Meta Tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feed Ingredients and Grains for Sale | Farmgate Global Marketplace</title>
+    <title>Feed Ingredients and Grains for Sale | Farmgate Agrotrading Marketplace</title>
     <meta name="description" content="Connect with buyers nationwide and sell feed ingredients, grains, and specialty products at competitive farm-gate prices on Farmgate Global.">
     <meta name="keywords" content="feed ingredients for sale, grains for sale, agricultural products, farm-gate prices, soybean, rice, beans, maize, sorghum, groundnut cake, rice bran, wheat offal, dried brewery waste, blood meal, sweeteners, Farmgate Global">
     <meta name="robots" content="index, follow">
@@ -11,15 +12,15 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://farmgate.com.ng/food">
-    <meta property="og:title" content="Feed Ingredients and Grains for Sale | Farmgate Global Marketplace">
-    <meta property="og:description" content="Connect with buyers nationwide and sell feed ingredients, grains, and specialty products at competitive farm-gate prices on Farmgate Global.">
+    <meta property="og:title" content="Feed Ingredients and Grains for Sale | Farmgate Agrotrading Enterprise">
+    <meta property="og:description" content="Connect with buyers nationwide and sell feed ingredients, grains, and specialty products at competitive farm-gate prices on Farmgate Agrotrading Enterprise.">
     <meta property="og:image" content="<%= image %>">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://farmgate.com.ng/food">
-    <meta name="twitter:title" content="Feed Ingredients and Grains for Sale | Farmgate Global Marketplace">
-    <meta name="twitter:description" content="Connect with buyers nationwide and sell feed ingredients, grains, and specialty products at competitive farm-gate prices on Farmgate Global.">
+    <meta name="twitter:title" content="Feed Ingredients and Grains for Sale | Farmgate Agrotrading Marketplace">
+    <meta name="twitter:description" content="Connect with buyers nationwide and sell feed ingredients, grains, and specialty products at competitive farm-gate prices on Farmgate Agrotrading Enterprise.">
     <meta name="twitter:image" content="<%= image %>">
 
     <!-- Favicon -->
@@ -62,57 +63,232 @@
 </head>
 
 
-<div class="category">
-    <p>
-    <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-    <div class="feed"></div>
-    At Farmgate Global, we specialize in linking farmers with their target audience across the globe. 
-    We are committed to helping agricultural businesses connect with new customers and expand their reach 
-    nationwide.
-    if you have any farm product to display for sales, 
-    kindly click the "add to Feed ingredients" button below for your product's display and expect a call to action in 
-    some moment later
-    </p>
-    <div class="category">
-        <h3 class="aboutHead">Feed Ingredients and Grains for Sale at Farm-Gate Prices</h3>
-        We invite you to use our platform to display a variety of feed ingredients, grains, and food items 
-        at competitive farm-gate prices. Whether you have rice, beans, maize, soybeans, or other agricultural 
-        products, this platform is the perfect place to connect with buyers. Farmers selling feed ingredients 
-        like sorghum, guinea corn, soybeans, Groundnut cake (GNC), rice bran, wheat offal, dried brewery waste
-         (DBG), blood meal, and more are also encouraged to list their products here. You’ll reach a wide 
-         audience of interested buyers looking for high-quality products at farm-gate prices. Additionally, 
-         we’ve heard exciting news about nutritionists specializing in alternative kitchen supplements and 
-         sweeteners that differs from; Maggi, potassium chloride, and saccharin. If you're involved in the production or 
-         sale of these items, we invite you to connect with other professionals through this platform. 
-         Let Farmgate Global be your go-to marketplace for all your feed ingredients, grains, and specialty 
-         sweeteners like Maggi, potassium chloride, and saccharin. If you're involved in the production or 
-         sale of these items, we invite you to connect with other professionals through this platform. 
-         Let Farmgate Nigeria be your go-to marketplace for all your feed ingredients, grains, and specialty 
-         products!
-    </div>
 
-    <div class="add-new">
-        <button><a href="/food/addnew">Upload to Feed Ingredients</a></button>
-        <p>List of the available agrocommodities for sales</p>
-    </div>
+<div class="feed-page">
 
-    <div class="general-content">
-        <%food.forEach(function(eat){%>
-            <div class="content">
-                <a href="/food/<%=eat._id%>">
-                    <img height="auto" width="100%" src="<%= eat.image[0].url%>" alt="<%=eat.name%> for sales"/>
-                    <div class="content-desc">
-                        <h1><%=eat.name%></h1>
-                        <p><%=eat.description%></p>
-                        <p>currency: Naira</p>
-                        <p>price: =N=<%=eat.price%></p>
-                    </div>
-                    <button class="frontBtn">See more</button>
-                </a>
-                
+    <!-- HERO SECTION -->
+    <section class="feed-hero">
+        <div class="feed-hero-content">
+            <span class="feed-tag">AGRICULTURAL COMMODITIES MARKETPLACE</span>
+
+            <h1>Feed Ingredients & Grains</h1>
+
+            <p>
+                Your trusted marketplace for grains, animal feed ingredients
+                and agricultural commodities. Connect with buyers and
+                suppliers while trading at competitive farm-gate prices.
+            </p>
+
+            <a href="/food/addnew" class="feed-hero-btn">
+                List Your Products
+            </a>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="feed-intro">
+
+        <div class="feed-intro-text">
+            <span class="feed-subtitle">WELCOME TO FARMGATE</span>
+
+            <h2>Connecting Agricultural Suppliers to Global Markets</h2>
+
+            <p>
+                At Farmgate Agrotrading Enterprise, we provide a platform
+                where farmers, agricultural producers, feed manufacturers
+                and commodity traders can showcase their products and
+                connect with potential buyers.
+            </p>
+
+            <p>
+                Whether you produce grains, process animal feed ingredients
+                or trade agricultural commodities, our marketplace helps
+                you reach a wider audience and discover new business
+                opportunities.
+            </p>
+        </div>
+
+        <div class="feed-intro-image">
+            <img src="/pics/feed.jpg"
+                 alt="Agricultural grains and animal feed ingredients">
+        </div>
+
+    </section>
+
+    <!-- COMMODITY CATEGORIES -->
+    <section class="feed-categories">
+
+        <div class="feed-section-heading">
+            <span>EXPLORE OUR MARKETPLACE</span>
+            <h2>What Can You Trade on Farmgate?</h2>
+            <p>
+                Discover different categories of agricultural
+                commodities available on our platform.
+            </p>
+        </div>
+
+        <div class="feed-category-grid">
+
+            <div class="feed-category-card">
+                <div class="feed-category-icon">🌽</div>
+                <h3>Grains & Cereals</h3>
+                <p>
+                    Maize, rice, sorghum, guinea corn, wheat and
+                    other agricultural grains.
+                </p>
             </div>
-            
-        <%})%>
-    </div>
+
+            <div class="feed-category-card">
+                <div class="feed-category-icon">🌱</div>
+                <h3>Oilseed & Protein Meals</h3>
+                <p>
+                    Soybeans, groundnut cake (GNC), soybean meal
+                    and other protein-rich feed ingredients.
+                </p>
+            </div>
+
+            <div class="feed-category-card">
+                <div class="feed-category-icon">🐄</div>
+                <h3>Animal Feed Ingredients</h3>
+                <p>
+                    Rice bran, wheat offal, dried brewery grains
+                    and other livestock feed materials.
+                </p>
+            </div>
+
+            <div class="feed-category-card">
+                <div class="feed-category-icon">🥣</div>
+                <h3>Food & Specialty Products</h3>
+                <p>
+                    Food commodities, food-processing ingredients,
+                    sweeteners and other specialty agricultural products.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SELLER CALL TO ACTION -->
+    <section class="feed-upload">
+
+        <div class="feed-upload-text">
+            <h2>Are You a Farmer, Producer or Commodity Trader?</h2>
+
+            <p>
+                Showcase your grains, feed ingredients and other
+                agricultural products to potential buyers.
+                Start listing your commodities on Farmgate today.
+            </p>
+        </div>
+
+        <a href="/food/addnew" class="feed-upload-btn">
+            + Upload Your Products
+        </a>
+
+    </section>
+
+    <!-- PRODUCT LISTINGS -->
+    <section class="feed-listings">
+
+        <div class="feed-section-heading">
+            <span>AVAILABLE COMMODITIES</span>
+            <h2>Explore Products for Sale</h2>
+            <p>
+                Browse agricultural commodities listed by
+                farmers, suppliers and traders.
+            </p>
+        </div>
+
+        <% if (food && food.length > 0) { %>
+
+            <div class="feed-product-grid">
+
+                <% food.forEach(function(eat) { %>
+
+                    <article class="feed-product-card">
+
+                        <a href="/food/<%= eat._id %>"
+                           class="feed-product-link">
+
+                            <div class="feed-product-image">
+
+                                <% if (eat.image && eat.image.length > 0) { %>
+
+                                    <img
+                                        src="<%= eat.image[0].url %>"
+                                        alt="<%= eat.name %> for sale"
+                                        loading="lazy">
+
+                                <% } else { %>
+
+                                    <div class="feed-no-image">
+                                        Product Image Unavailable
+                                    </div>
+
+                                <% } %>
+
+                                <span class="feed-product-label">
+                                    Agro Commodity
+                                </span>
+
+                            </div>
+
+                            <div class="feed-product-details">
+
+                                <h3><%= eat.name %></h3>
+
+                                <p class="feed-product-description">
+                                    <%= eat.description %>
+                                </p>
+
+                                <div class="feed-product-price">
+                                    <span>Asking Price</span>
+
+                                    <strong>
+                                        ₦<%= Number(eat.price).toLocaleString("en-NG") %>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="feed-product-footer">
+                                <span>View Product Details</span>
+                                <span class="feed-arrow">→</span>
+                            </div>
+
+                        </a>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="feed-empty">
+
+                <div>🌾</div>
+
+                <h3>No Products Available Yet</h3>
+
+                <p>
+                    There are currently no feed ingredients or
+                    agricultural commodities listed. Be the first
+                    to showcase your products.
+                </p>
+
+                <a href="/food/addnew">
+                    Upload Your First Product
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
 </div>
+
 <%- include("../partials/footer") %>

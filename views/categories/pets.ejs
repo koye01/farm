@@ -1,141 +1,350 @@
-<%- include("../partials/header")%>
-<head>
-    <head>
+<link rel="stylesheet" href="stylesheet/pet.css">
+<title>Pets for Sale in Nigeria | Farmgate Agrotrading Enterprise</title>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Buy and sell pets across Nigeria. Showcase dogs, cats, birds, and other pet animals on Farmgate Nigeria and connect with pet lovers nationwide.">
-    <meta name="keywords" content="pets for sale, pet animals, dogs, cats, birds, farm pets, livestock pets, Farmgate Global">
-    <meta name="robots" content="index, follow">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover pets for sale in Nigeria on Farmgate Agrotrading Enterprise. Explore dogs, cats, birds and other companion animals, and connect with pet sellers and breeders.">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://farmgate.com.ng/pets">
-    <meta property="og:title" content="Pet Animals for Sale | Farmgate Global Marketplace">
-    <meta property="og:description" content="Buy and sell pets across Nigeria. Showcase dogs, cats, birds, and other pet animals on Farmgate Global and connect with pet lovers nationwide.">
-    <meta property="og:image" content="<%= image %>">
+<meta name="keywords" content="pets for sale in Nigeria, dogs for sale, cats for sale, birds for sale, pet sellers in Nigeria, pet marketplace, Farmgate Agrotrading Enterprise">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://farmgate.com.ng/pets">
-    <meta name="twitter:title" content="Pet Animals for Sale | Farmgate Global Marketplace">
-    <meta name="twitter:description" content="Buy and sell pets across Nigeria. Showcase dogs, cats, birds, and other pet animals on Farmgate Global and connect with pet lovers nationwide.">
-    <meta name="twitter:image" content="<%= image %>">
+<meta name="robots" content="index, follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-        <!-- Canonical URL -->
-    <link rel="canonical" href="<%= canonicalUrl %>">
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Pet Animals for Sale",
-      "description": "List of pet animals available for sale across Nigeria.",
-      "url": "https://farmgate.com.ng/pets",
-      "itemListElement": [
-        <% pets.forEach(function(equips, index) { %>
-        {
-          "@type": "ListItem",
-          "position": <%= index + 1 %>,
-          "item": {
-            "@type": "Product",
-            "name": "<%= equips.name %>",
-            "image": "<%= equips.image[0].url %>",
-            "description": "<%= equips.description %>",
-            "url": "https://farmgate.com.ng/<%= equips._id %>",
-            "offers": {
-              "@type": "Offer",
-              "price": "<%= equips.price || 0 %>",
-              "priceCurrency": "NGN",
-              "availability": "https://schema.org/InStock"
+<meta property="og:type" content="website">
+<meta property="og:url" content="<%= canonicalUrl %>">
+<meta property="og:title" content="Pets for Sale in Nigeria | Farmgate Agrotrading Enterprise">
+<meta property="og:description" content="Explore dogs, cats, birds and other companion animals listed by pet sellers on Farmgate Agrotrading Enterprise.">
+<meta property="og:image" content="<%= image %>">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pets for Sale in Nigeria | Farmgate Agrotrading Enterprise">
+<meta name="twitter:description" content="Discover dogs, cats, birds and other companion animals listed by pet sellers across Nigeria.">
+<meta name="twitter:image" content="<%= image %>">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="canonical" href="<%= canonicalUrl %>">
+
+<script type="application/ld+json">
+<%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Pets for Sale in Nigeria",
+    "description": "Pet animals listed for sale on Farmgate Agrotrading Enterprise.",
+    "url": canonicalUrl,
+    "itemListElement": pets.map(function(pet, index) {
+        return {
+            "@type": "ListItem",
+            "position": index + 1,
+            "item": {
+                "@type": "Product",
+                "name": pet.name,
+                "image": pet.image && pet.image.length ? pet.image[0].url : undefined,
+                "description": pet.description,
+                "url": canonicalUrl.replace(/\/$/, "") + "/" + pet._id,
+                "offers": {
+                    "@type": "Offer",
+                    "price": Number(pet.price || 0),
+                    "priceCurrency": "NGN",
+                    "availability": "https://schema.org/InStock"
+                }
             }
-          }
-        }<% if(index < pets.length - 1) { %>,<% } %>
-        <% }) %>
-      ]
-    }
-    </script>
-</head>
+        };
+    })
+}, function(key, value) {
+    return value === undefined ? undefined : value;
+}) %>
+</script>
 
-</head>
-<div class="category">
-            <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-            <div class="pets"></div>
-        <p>
-            At Farmgate Nigeria, we specialize in linking farmers with their target audience across the globe. 
-            We are committed to helping agricultural businesses connect with new customers and expand their reach 
-            nationwide. 
-                if you have any farm product to display for sales, 
-            kindly click the "add to pets" button below for your product's display and expect a call to action 
-            in some moment later
-        </p>
-        
-            <h1 class="aboutHead">Pet Animals</h1>
-        <div class="category">
-        
-            <h3>Pet Animals</h3>
-            Pets are an integral part of the biotic components that enhance the environment of human life. 
-            Many pets have exhibited life-saving behaviors and unwavering loyalty to their owners, 
-            even in the face of danger or death, solidifying their role as devoted companions.
-            This platform is dedicated to pet lovers worldwide, providing a space to showcase pets for 
-            sale and share fascinating experiences through our <a href="/talk">"Agricultural Talk" section</a>. Here, you 
-            can highlight the remarkable behaviors you have witnessed in your pets and connect with others 
-            who share your passion.
-            Use our platform to engage with fellow pet enthusiasts, buy or sell pets, and participate in 
-            discussions by sharing your thoughts and experiences in the comment section.
-            kindly click this <a href="/livestocks">link</a> to explore our livestock category.
-        </div>
-    
-    
-        <div class="add-new">
-            <button><a href="/pets/addnew">Upload new pet</a></button>
-            <p>List of the available agrocommodities for sales</p>
-        </div>
-        <div class="general-content">
-            <%if(pets.length === 0){%>
-            <div class="no-products">
-                <p>No product at the moment, please check back later</p>
-            </div>
-        <%}else{%>
-        <%pets.forEach(function(equips){%>
-            <div class="content">
-                <a href="/pets/<%=equips._id%>">
-                    <img height="auto" width="100%" src="<%= equips.image[0].url%>" alt="<%=equips.name%> for sales near me"/>
-                    <div class="content-desc">
-                        <h1><%=equips.name%></h1>
-                        <p><%=equips.description%></p>
-                        <p>currency: Naira</p>
-                        <p>Price: =N=<%=equips.price%></p>
-                    </div>
-                    <button class="frontBtn">See more</button>
+
+
+
+<%- include("../partials/header") %>
+
+<main class="pet-page">
+
+    <!-- Hero section -->
+    <section class="pet-hero">
+        <div class="pet-hero-content">
+            <span class="pet-eyebrow">Farmgate Agrotrading Enterprise</span>
+            <h1>Find Your Perfect Companion</h1>
+            <p>
+                Explore pets listed by sellers across Nigeria. Connect with
+                pet lovers, discover available animals and find your next
+                loyal companion.
+            </p>
+
+            <div class="pet-hero-actions">
+                <a href="#pet-listings" class="pet-btn pet-btn-primary">
+                    Explore Available Pets
                 </a>
-                
-            </div>
-            
-        <%})%>
-        <%}%>
-    
-    </div>
-    
-        <div class="pagination">
-            <% if (currentPage > 1) { %>
-                <a href="/pets?page=<%= currentPage - 1 %>" class="page-btn">Previous</a>
-            <% } %>
-
-            <% for (let i = 1; i <= totalPages; i++) { %>
-                <a href="/pets?page=<%= i %>" 
-                class="page-number <%= i === currentPage ? 'active' : '' %>">
-                    <%= i %>
+                <a href="/pets/addnew" class="pet-btn pet-btn-outline">
+                    List a Pet
                 </a>
-            <% } %>
-
-            <% if (currentPage < totalPages) { %>
-                <a href="/pets?page=<%= currentPage + 1 %>" class="page-btn">Next</a>
-            <% } %>
+            </div>
         </div>
-</div>
+
+        <div class="pet-hero-image" role="img" aria-label="Pets and companion animals"></div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="pet-intro">
+        <div class="pet-intro-text">
+            <span class="pet-section-label">A marketplace for pet lovers</span>
+            <h2>Connect with Pet Sellers Across Nigeria</h2>
+
+            <p>
+                Pets can bring companionship, joy and meaningful connections
+                into our lives. Farmgate Agrotrading Enterprise provides an
+                online marketplace where pet owners, breeders and sellers
+                can showcase available animals to interested buyers.
+            </p>
+
+            <p>
+                Whether you are searching for a dog, cat, bird or another
+                companion animal, explore available listings and contact
+                sellers to make further enquiries.
+            </p>
+
+            <a href="/talk" class="pet-text-link">
+                Share your pet experiences in Agricultural Talk →
+            </a>
+        </div>
+
+        <div class="pet-intro-highlight">
+            <span class="pet-highlight-icon">🐾</span>
+            <h3>For Every Pet Lover</h3>
+            <p>
+                Discover pet listings, connect with sellers and engage
+                with other animal enthusiasts.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pet categories -->
+    <section class="pet-categories">
+        <div class="pet-section-heading">
+            <span class="pet-section-label">Explore our categories</span>
+            <h2>Discover Different Types of Pets</h2>
+            <p>
+                Browse popular companion animal categories and find
+                listings that interest you.
+            </p>
+        </div>
+
+        <div class="pet-category-grid">
+
+            <article class="pet-category-card">
+                <span class="pet-category-icon">🐕</span>
+                <h3>Dogs</h3>
+                <p>
+                    Explore different dog breeds and listings from pet
+                    owners and breeders.
+                </p>
+            </article>
+
+            <article class="pet-category-card">
+                <span class="pet-category-icon">🐈</span>
+                <h3>Cats</h3>
+                <p>
+                    Discover cats and kittens listed by pet owners
+                    and sellers.
+                </p>
+            </article>
+
+            <article class="pet-category-card">
+                <span class="pet-category-icon">🐦</span>
+                <h3>Birds</h3>
+                <p>
+                    Find listings for companion birds and other
+                    domesticated bird species.
+                </p>
+            </article>
+
+            <article class="pet-category-card">
+                <span class="pet-category-icon">🐇</span>
+                <h3>Other Pets</h3>
+                <p>
+                    Explore other companion animals listed by
+                    participating sellers.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Buyers and sellers -->
+    <section class="pet-audience">
+
+        <div class="pet-audience-card">
+            <span class="pet-section-label">For pet sellers</span>
+            <h2>Showcase Your Pets to More Buyers</h2>
+            <p>
+                Are you a pet owner, breeder or animal seller?
+                Create a listing on Farmgate Agrotrading Enterprise
+                and provide details about the animal you have available.
+                Connect with people interested in your pets.
+            </p>
+            <a href="/pets/addnew" class="pet-text-link">
+                Upload a pet listing →
+            </a>
+        </div>
+
+        <div class="pet-audience-card">
+            <span class="pet-section-label">For pet buyers</span>
+            <h2>Looking for a New Companion?</h2>
+            <p>
+                Browse available listings, compare seller information
+                and contact sellers directly for details about the
+                animal's age, health, vaccination history, temperament
+                and other important considerations.
+            </p>
+            <a href="#pet-listings" class="pet-text-link">
+                Browse available pets →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Responsible pet ownership -->
+    <section class="pet-care-note">
+        <div class="pet-care-icon">❤️</div>
+        <div>
+            <h2>Promoting Responsible Pet Ownership</h2>
+            <p>
+                Choosing a pet is an important responsibility. Buyers
+                should confirm the animal's health condition, vaccination
+                records where applicable, age, ownership and suitability
+                before completing a transaction. Sellers should provide
+                accurate information and follow applicable animal welfare
+                and transportation requirements.
+            </p>
+        </div>
+    </section>
+
+    <!-- Pet listings -->
+    <section class="pet-listings" id="pet-listings">
+
+        <div class="pet-listing-heading">
+            <div>
+                <span class="pet-section-label">Marketplace listings</span>
+                <h2>Pets Available for Sale</h2>
+                <p>
+                    Explore available pets listed by owners, breeders
+                    and sellers.
+                </p>
+            </div>
+
+            <a href="/pets/addnew" class="pet-btn pet-btn-primary">
+                + Upload New Pet
+            </a>
+        </div>
+
+        <% if (!pets || pets.length === 0) { %>
+
+            <div class="pet-empty">
+                <span class="pet-empty-icon">🐾</span>
+                <h3>No pet listings available yet</h3>
+                <p>
+                    There are currently no pets listed in this category.
+                    Please check back later or create the first listing.
+                </p>
+                <a href="/pets/addnew" class="pet-btn pet-btn-primary">
+                    Add a Pet Listing
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="pet-product-grid">
+
+                <% pets.forEach(function(pet) { %>
+
+                    <article class="pet-product-card">
+
+                        <a href="/pets/<%= pet._id %>" class="pet-product-link">
+
+                            <div class="pet-product-image">
+                                <% if (pet.image && pet.image.length > 0 && pet.image[0].url) { %>
+                                    <img
+                                        src="<%= pet.image[0].url %>"
+                                        alt="<%= pet.name %> for sale"
+                                        loading="lazy"
+                                    >
+                                <% } else { %>
+                                    <div class="pet-image-placeholder">
+                                        <span>🐾</span>
+                                        <p>Image unavailable</p>
+                                    </div>
+                                <% } %>
+                            </div>
+
+                            <div class="pet-product-details">
+                                <h3><%= pet.name %></h3>
+
+                                <p class="pet-product-description">
+                                    <%= pet.description %>
+                                </p>
+
+                                <div class="pet-product-price">
+                                    <span>Price</span>
+                                    <strong>
+                                        ₦<%= Number(pet.price || 0).toLocaleString("en-NG") %>
+                                    </strong>
+                                </div>
+
+                                <span class="pet-see-more">
+                                    View Pet Details →
+                                </span>
+                            </div>
+
+                        </a>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+
+            <nav class="pet-pagination" aria-label="Pet listing pages">
+
+                <% if (currentPage > 1) { %>
+                    <a
+                        href="/pets?page=<%= currentPage - 1 %>"
+                        class="pet-page-btn"
+                    >
+                        ← Previous
+                    </a>
+                <% } %>
+
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a
+                        href="/pets?page=<%= i %>"
+                        class="pet-page-number <%= i === currentPage ? 'active' : '' %>"
+                        <%= i === currentPage ? 'aria-current="page"' : '' %>
+                    >
+                        <%= i %>
+                    </a>
+                <% } %>
+
+                <% if (currentPage < totalPages) { %>
+                    <a
+                        href="/pets?page=<%= currentPage + 1 %>"
+                        class="pet-page-btn"
+                    >
+                        Next →
+                    </a>
+                <% } %>
+
+            </nav>
+
+        <% } %>
+
+    </section>
+
+</main>
+
 <%- include("../partials/footer") %>
-    

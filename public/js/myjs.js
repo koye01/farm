@@ -73,28 +73,7 @@ if (imgs.length > 0) {
 
 
     // --------------- Navbar Toggle ----------------
-    var show = true;
-    var parallelBar = document.getElementsByClassName("fa-solid fa-bars")[0];
-    var navbar_space = document.getElementsByClassName("nav1")[0];
-    var collapse = document.getElementsByClassName("para");
-    var info = collapse[0];
-    info.classList.add("hideContent");
-    navbar_space.style.height = '35px';
-    show = false;
-
-    parallelBar.addEventListener("click", function() {
-        if (show) {
-            info.classList.add("hideContent");
-            navbar_space.style.height = '35px';
-            show = false;
-        } else {
-            navbar_space.style.height = "200px";
-            show = true;
-            info.classList.remove("hideContent");
-        }
-    });
-
-
+    
     // --------------- Followers List Toggle ----------------
     // document.getElementById('listfollowers')?.addEventListener('click', function() {
     //     const followersList = document.getElementById('followersList');

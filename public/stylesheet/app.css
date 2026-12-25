@@ -9,9 +9,11 @@ body {
     width: 100%;
     max-width: none;
     margin: 0;
+    padding: 0;
     background: #f7f9f7;
     color: #26352b;
     font-family: Arial, sans-serif;
+    text-align: left;
 }
 
 
@@ -1049,38 +1051,195 @@ background-color: rgb(209, 132, 132);;
 } */
 
 
-/* footer styling designs */
+
+/* =================================
+   MODERN FARMGATE FOOTER
+================================= */
+
 .footerInfo {
-    /* position: fixed;
-    padding: 5px;
-    bottom: 0; */
-    margin-bottom: 0px;
-    background-color: #cfcece;
-    /* margin: 0px 0px; */
-    /* align-content: center; */
-    text-align: center;
-
-    /* background: #f7f7f7; */
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    width: 100%;
+    margin-top: 60px;
+    background: #102d20;
+    color: #ffffff;
+    padding: 55px 6% 0;
+    text-align: left;
+    font-family: Arial, sans-serif;
 }
 
-.footer-links a {
-    margin-right: 15px;
+/* MAIN FOOTER LAYOUT */
+
+.footer-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+/* BRAND */
+
+.footer-brand h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.footer-brand h2 span {
+    color: #a5d66d;
+}
+
+.footer-tagline {
+    color: #a5d66d;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer-brand p:last-child {
+    color: #d1ddd5;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 320px;
+}
+
+/* FOOTER COLUMNS */
+
+.footer-column h3 {
+    color: #a5d66d;
+    font-size: 17px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 35px;
+    height: 2px;
+    background: #a5d66d;
+}
+
+.footer-column a {
+    display: block;
+    width: fit-content;
+    color: #d1ddd5;
     text-decoration: none;
-    color: #333;
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: all 0.3s ease;
 }
 
-.footer-social {
-    margin-top: 10px;
+.footer-column a:hover {
+    color: #a5d66d;
+    transform: translateX(5px);
 }
+
+/* FACEBOOK SECTION */
 
 .footer-social p {
-    margin-bottom: 8px;
-    font-weight: bold;
+    color: #d1ddd5;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
+
+.fb-plugin-container {
+    width: 100%;
+    max-width: 340px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    max-width: 1250px;
+    margin: auto;
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #bdcec2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-credit {
+    color: #a5d66d !important;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .footerInfo {
+        padding: 40px 20px 0;
+        margin-top: 40px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: left;
+        padding-bottom: 30px;
+    }
+
+    .footer-brand h2 {
+        font-size: 23px;
+    }
+
+    .footer-column h3 {
+        font-size: 16px;
+    }
+
+    .footer-column a {
+        font-size: 14px;
+    }
+
+    .fb-plugin-container {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 0;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+
+}
+
 
 
 /* RESPONSIVENESS */

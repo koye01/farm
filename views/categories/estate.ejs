@@ -1,17 +1,18 @@
 <%- include("../partials/header")%>
+<link rel="stylesheet" href="/stylesheet/estate.css">
 <head>
     <title>Farmgate Real Estate – Lease or Sell Agricultural Properties Nationwide</title>
     <meta name="title" content="Farmgate Real Estate – Lease or Sell Agricultural Properties Nationwide">
     <!-- Meta Tags -->
     <meta name="description" 
-          content="Farmgate Nigeria connects farmers with buyers and tenants for agricultural land, farm structures, and buildings. List your farm real estate to reach the right audience nationwide.">
+          content="Farmgate Agrotrading Enterprise connects farmers with buyers and tenants for agricultural land, farm structures, and buildings. List your farm real estate to reach the right audience nationwide.">
     <meta name="keywords" 
-          content="farm real estate Nigeria, lease farm land, sell farm property, agricultural buildings, farm assets, Farmgate Nigeria">
+          content="farm real estate Nigeria, lease farm land, sell farm property, agricultural buildings, farm assets, Farmgate Agrotrading">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="Farmgate Real Estate – Lease or Sell Agricultural Properties">
-    <meta property="og:description" content="Connect with buyers and tenants for agricultural land, farm structures, and buildings. List your farm real estate on Farmgate Nigeria.">
+    <meta property="og:description" content="Connect with buyers and tenants for agricultural land, farm structures, and buildings. List your farm real estate on Farmgate Agrotrading enterprise.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="<%= image %>">>
     <meta property="og:url" content="https://farmgate.com.ng/estate">
@@ -47,53 +48,215 @@
     <% }) %>
 </head>
 
-<div class="category">
-    <p>
-        <h3  class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-        <div class="estate">  </div>
-        At Farmgate Nigeria, we specialize in linking farmers with their target audience across the globe. 
-        We are committed to helping agricultural businesses connect with new customers and expand their reach 
-        nationwide.
-        if you have any farm product to display for sales, 
-        kindly click the "add to real estate" button below for your product's display and expect a call to action in some moment later
-    </p>
-    
-        <h3 class="aboutHead">Farm Real Estate</h3>
-    <div class="category">
-
-        In this section, we invite farmers who wish to lease or sell agricultural land, farm structures, 
-        and buildings in specific locations to list their properties with us. Our goal is to connect you with 
-        suitable farmers who are the perfect fit for your properties.
-        Whether you are leasing or selling your farm assets, we can help you reach the right audience, 
-        ensuring a smooth transaction and peace of mind regarding your real estate investments.
-        Furthermore, abandoned farm properties present an excellent opportunity for emerging farmers, 
-        providing them with a solid foundation to grow and thrive in the agricultural sector.
-    </div>
 
 
-    <div class="add-new">
-        <button><a href="/estate/addnew">click to upload estate property</a></button>
-        <p>List of the available properties at reach</p>
-    </div>
-    <div class="general-content">
-    <%estate.forEach(function(bake){%>
-        <div class="content">
-            <a href="/estate/<%=eat._id%>">
-                <img height="auto" width="100%" src="<%= bake.image[0].url%>" alt="<%=bake.name%>"/>
-                <div class="content-desc">
-                    <h1><%=bake.name%></h1>
-                    <p><%=bake.description%></p>
-                    <p>currency: Naira</p>
-                    <p>Price: =N=<%=bake.price%></p>
-                </div>
-                <button class="frontBtn">See more</button>
+<div class="estate-page">
+
+    <!-- Hero Section -->
+    <section class="estate-hero">
+        <div class="estate-hero-overlay">
+            <span class="estate-tag">AGRICULTURAL PROPERTY MARKETPLACE</span>
+
+            <h1>Farm Real Estate</h1>
+
+            <p>
+                Discover agricultural land, farm buildings and investment
+                opportunities. Connect with the right people and grow
+                your agricultural business.
+            </p>
+
+            <a href="/estate/addnew" class="estate-hero-btn">
+                List Your Property
             </a>
-            
         </div>
-        
-    <%})%>
-</div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="estate-intro">
+
+        <div class="estate-intro-text">
+            <span class="estate-subtitle">WELCOME TO FARMGATE</span>
+
+            <h2>Connecting Farmers to Global Markets</h2>
+
+            <p>
+                At Farmgate Agrotrading Enterprise, we help agricultural
+                businesses connect with their target audience and discover
+                new opportunities across Nigeria and beyond.
+            </p>
+
+            <p>
+                Whether you have agricultural land, farm structures or
+                commercial farm buildings available for sale or lease,
+                our platform provides an opportunity to showcase your
+                property to interested buyers and prospective farmers.
+            </p>
+        </div>
+
+        <div class="estate-intro-image">
+            <img src="/pics/estate.jpg"
+                 alt="Agricultural land and farm property">
+        </div>
+
+    </section>
+
+    <!-- Property Information -->
+    <section class="estate-benefits">
+
+        <div class="estate-section-heading">
+            <span>PROPERTY OPPORTUNITIES</span>
+            <h2>Find the Right Agricultural Property</h2>
+            <p>
+                Explore opportunities to buy, lease or invest in
+                agricultural properties.
+            </p>
+        </div>
+
+        <div class="estate-benefit-grid">
+
+            <div class="estate-benefit-card">
+                <div class="estate-icon">🌾</div>
+                <h3>Agricultural Land</h3>
+                <p>
+                    Discover farmland suitable for crop cultivation,
+                    livestock production and other agricultural activities.
+                </p>
+            </div>
+
+            <div class="estate-benefit-card">
+                <div class="estate-icon">🏡</div>
+                <h3>Farm Buildings</h3>
+                <p>
+                    Find farmhouses, storage facilities, warehouses
+                    and other agricultural structures.
+                </p>
+            </div>
+
+            <div class="estate-benefit-card">
+                <div class="estate-icon">🤝</div>
+                <h3>Property Investment</h3>
+                <p>
+                    Explore available agricultural properties and
+                    opportunities for expanding your farming business.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Upload Property Section -->
+    <section class="estate-upload">
+
+        <div>
+            <h2>Have an Agricultural Property to Sell or Lease?</h2>
+            <p>
+                Reach prospective buyers and farmers by showcasing
+                your available agricultural property on Farmgate.
+            </p>
+        </div>
+
+        <a href="/estate/addnew" class="estate-upload-btn">
+            + Upload Property
+        </a>
+
+    </section>
+
+    <!-- Available Properties -->
+    <section class="estate-listings">
+
+        <div class="estate-section-heading">
+            <span>EXPLORE OUR MARKETPLACE</span>
+            <h2>Available Farm Properties</h2>
+            <p>
+                Browse agricultural properties currently listed
+                on our platform.
+            </p>
+        </div>
+
+        <% if (estate && estate.length > 0) { %>
+
+            <div class="estate-grid">
+
+                <% estate.forEach(function(bake) { %>
+
+                    <article class="estate-card">
+
+                        <a href="/estate/<%= bake._id %>"
+                           class="estate-card-link">
+
+                            <div class="estate-image">
+
+                                <% if (bake.image && bake.image.length > 0) { %>
+
+                                    <img
+                                        src="<%= bake.image[0].url %>"
+                                        alt="<%= bake.name %>"
+                                        loading="lazy">
+
+                                <% } else { %>
+
+                                    <div class="estate-no-image">
+                                        Property Image Unavailable
+                                    </div>
+
+                                <% } %>
+
+                                <span class="estate-image-label">
+                                    Farm Property
+                                </span>
+
+                            </div>
+
+                            <div class="estate-card-body">
+
+                                <h3><%= bake.name %></h3>
+
+                                <p class="estate-description">
+                                    <%= bake.description %>
+                                </p>
+
+                                <div class="estate-price">
+                                    <span>Asking Price</span>
+                                    <strong>
+                                        ₦<%= Number(bake.price).toLocaleString("en-NG") %>
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="estate-card-footer">
+                                <span>View Property Details</span>
+                                <span class="estate-arrow">→</span>
+                            </div>
+
+                        </a>
+
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="estate-empty">
+                <div>🏡</div>
+                <h3>No Properties Available Yet</h3>
+                <p>
+                    There are currently no agricultural properties listed.
+                    Be the first to showcase your property.
+                </p>
+
+                <a href="/estate/addnew">
+                    Upload a Property
+                </a>
+            </div>
+
+        <% } %>
+
+    </section>
+
 </div>
 
 <%- include("../partials/footer") %>
-    

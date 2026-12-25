@@ -1,11 +1,13 @@
 <%- include("../partials/header")%>
+<link rel="stylesheet" href="stylesheet/vegetable.css">
+<link >
 <head>
     <!-- Primary Meta Tags -->
     <meta charset="utf-8">
-    <title>Fresh Vegetables for Sale | Farmgate Nigeria Marketplace</title>
-    <meta name="title" content="Fresh Vegetables for Sale | Farmgate Nigeria Marketplace">
-    <meta name="description" content="Discover and buy fresh vegetables directly from Nigerian farmers. Farmgate Nigeria connects buyers with leafy and fruity vegetables at farm-gate prices.">
-    <meta name="keywords" content="fresh vegetables for sale, Nigerian vegetables, farm-gate prices, leafy vegetables, fruity vegetables, spinach, tomatoes, peppers, cucumbers, Farmgate Nigeria">
+    <title>Fresh Vegetables for Sale | Farmgate Agrotrading Enterprise</title>
+    <meta name="title" content="Fresh Vegetables for Sale | Farmgate Agrotrading Marketplace">
+    <meta name="description" content="Discover and buy fresh vegetables directly from Nigerian farmers. Farmgate Agrotrading enterprise connects buyers with leafy and fruity vegetables at farm-gate prices.">
+    <meta name="keywords" content="fresh vegetables for sale, Nigerian vegetables, farm-gate prices, leafy vegetables, fruity vegetables, spinach, tomatoes, peppers, cucumbers, Farmgate Agrotrading">
     <meta name="robots" content="index, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,7 +17,7 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://farmgate.com.ng/vegetables">
-    <meta property="og:title" content="Fresh Vegetables for Sale | Farmgate Nigeria Marketplace">
+    <meta property="og:title" content="Fresh Vegetables for Sale | Farmgate Agrotrading Marketplace">
     <meta property="og:description" content="Buy fresh vegetables directly from Nigerian farmers. Leafy and fruity vegetables available at competitive farm-gate prices.">
     <meta property="og:image" content="<%= image %>">
 
@@ -50,7 +52,7 @@
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": "Fresh Vegetables for Sale",
-      "description": "List of fresh leafy and fruity vegetables available at Farmgate Nigeria at farm-gate prices.",
+      "description": "List of fresh leafy and fruity vegetables available at Farmgate Agrotrading Enterprise at farm-gate prices.",
       "itemListElement": [
         <% veggies.forEach(function(veg, index){ %>
         {
@@ -74,116 +76,271 @@
 </head>
 
 
-<div class="category">
-            <h3 class="aboutHead">CONNECTING FARMERS TO GLOBAL MARKETS - Your Digital Marketing Solution</h3>
-                <div class="veg"></div>
+
+<main class="vegetable-page">
+
+    <!-- Hero section -->
+    <section class="vegetable-hero">
+        <div class="vegetable-hero-content">
+            <span class="vegetable-eyebrow">Farmgate Agrotrading Enterprise</span>
+            <h1>Fresh Vegetables, Direct from Farmers</h1>
             <p>
-                We are open for business all across the nation, 
-                if you have any farm product to display for sales, 
-                kindly click the "add to store" button below for your product's display and expect a call to action in some moment later
+                Discover fresh, locally grown vegetables and connect with farmers,
+                retailers, wholesalers, restaurants and bulk buyers across Nigeria.
             </p>
-        <div class="category">
+            <div class="vegetable-hero-actions">
+                <a href="#vegetable-products" class="vegetable-btn vegetable-btn-primary">
+                    Explore Vegetables
+                </a>
+                <a href="/vegetables/addnew" class="vegetable-btn vegetable-btn-outline">
+                    Sell Your Produce
+                </a>
+            </div>
+        </div>
+        <div class="vegetable-hero-image" role="img" aria-label="Fresh farm vegetables"></div>
+    </section>
 
-            <h1 class="aboutHead">Vegetable Category – Farmgate Nigeria</h1>
+    <!-- Introduction -->
+    <section class="vegetable-intro">
+        <div class="vegetable-intro-text">
+            <span class="vegetable-section-label">Freshness you can trust</span>
+            <h2>Your Online Marketplace for Fresh Vegetables</h2>
             <p>
-            Vegetables remain one of nature’s richest sources of essential nutrients and antioxidants. 
-            They play a vital role in supporting overall wellness by contributing to improved immunity, 
-            healthy aging, enhanced vitality, and general body nourishment. Numerous studies have shown 
-            that individuals who include adequate amounts of fresh vegetables in their daily meals tend 
-            to enjoy better long-term health and improved resistance to common ailments.
-            Farmgate Nigeria is proud to pioneer a fully integrated digital marketplace that connects 
-            vegetable farmers directly with consumers, retailers, wholesalers, and event planners across 
-            the country. Our platform is the first of its kind in Nigeria—designed specifically to empower
-         vegetable growers and provide buyers with easy, unrestricted access to fresh, locally grown 
-         produce.
-        </p>
-        <h3 class="aboutHead">For Vegetable Farmers</h3>
-        <p>
-        This is a call to all vegetable farmers nationwide: Farmgate Nigeria offers you a ready-made 
-        online marketplace where you can showcase your produce to thousands of buyers who are actively 
-        searching for fresh leafy and fruity vegetables. Whether you grow in small, medium, or large 
-        quantities, our platform ensures your products reach the right customers at the right time.
-      </p>
-        <h3 class="aboutHead">For Buyers & Event Planners</h3>
-        <p>
-
-        
-        Planning a large event or stocking up for commercial food preparation? Farmgate Nigeria gives you 
-        direct access to trusted vegetable sellers and farmers in every region of Nigeria. You can 
-        conveniently order bulk quantities of leafy vegetables such as:<br>
-        </p>
-        <ul>
-          <li>Jute mallow (Ewedu)</li>
-          <li>Spinach</li>
-          <li>Celosia</li>
-          <li>Amaranthus</li>
-          <li>Waterleaf</li>
-          <li>Fluted pumpkin (Ugu)
-        </ul>
-        Perfect for preparing soups like Ewedu, Efo-Riro, and other traditional delicacies.
-        We also offer seamless access to bulk orders of fruity vegetables including:<br>
-        <ul>
-          <li>Tomatoes</li>
-          <li>Peppers</li>
-          <li>Cucumbers</li>
-          <li>Garden eggs</li>
-          <li>Eggplants</li>
-          <li>Onions</li>
-        </ul>
-        Ideal for salads, stews, sauces, catering services, and party menus.
-        <h3 class="aboutHead">Our Commitment</h3>
-        At Farmgate Nigeria, our priority is to ensure that consumers enjoy fresh, unadulterated farm 
-        produce sourced directly from farmers—without preservatives, middlemen, or foreign additives. 
-        We aim to make high-quality vegetables affordable and accessible to households, restaurants, 
-        markets, and event planners across the country, all at true farm-gate prices.
-        Farmgate Nigeria is your trusted link to reliable vegetable farmers and quality produce—fresh 
-        from the farm to your doorstep.
+                Vegetables are an important part of a balanced diet, providing
+                essential vitamins, minerals, fibre and other nutrients.
+                Farmgate Agrotrading Enterprise makes it easier to discover
+                locally grown vegetables and connect with the people who produce
+                and sell them.
+            </p>
+            <p>
+                Whether you are buying for your household, restaurant, catering
+                business or retail store, our platform helps you find vegetable
+                sellers and explore available produce from different parts of Nigeria.
+            </p>
         </div>
 
-            <div class="add-new">
-                <button><a href="/vegetables/addnew">Upload new</a></button>
-                <p>List of the available agrocommodities for sales</p>
+        <div class="vegetable-intro-highlight">
+            <div class="vegetable-highlight-icon">🌱</div>
+            <h3>Supporting Local Farmers</h3>
+            <p>
+                We provide farmers with an online space to showcase their produce
+                and connect with potential customers.
+            </p>
+        </div>
+    </section>
+
+    <!-- Vegetable categories -->
+    <section class="vegetable-types">
+        <div class="vegetable-section-heading">
+            <span class="vegetable-section-label">Explore our selection</span>
+            <h2>Popular Vegetable Categories</h2>
+            <p>Discover different types of vegetables commonly used in Nigerian kitchens.</p>
+        </div>
+
+        <div class="vegetable-type-grid">
+            <article class="vegetable-type-card">
+                <span class="vegetable-type-icon">🥬</span>
+                <h3>Leafy Vegetables</h3>
+                <p>
+                    Ugu, spinach, ewedu, waterleaf, amaranthus and other fresh
+                    leafy vegetables.
+                </p>
+            </article>
+
+            <article class="vegetable-type-card">
+                <span class="vegetable-type-icon">🍅</span>
+                <h3>Fruity Vegetables</h3>
+                <p>
+                    Tomatoes, peppers, cucumbers, garden eggs and eggplants
+                    for everyday cooking.
+                </p>
+            </article>
+
+            <article class="vegetable-type-card">
+                <span class="vegetable-type-icon">🧅</span>
+                <h3>Bulb Vegetables</h3>
+                <p>
+                    Onions, garlic and other vegetables used to add flavour
+                    to different meals.
+                </p>
+            </article>
+
+            <article class="vegetable-type-card">
+                <span class="vegetable-type-icon">🥕</span>
+                <h3>Other Vegetables</h3>
+                <p>
+                    Carrots, cabbage, lettuce and other vegetables for
+                    households and commercial buyers.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Farmers and buyers -->
+    <section class="vegetable-audience">
+        <div class="vegetable-audience-card">
+            <span class="vegetable-section-label">For farmers and sellers</span>
+            <h2>Are You a Vegetable Farmer?</h2>
+            <p>
+                Showcase your fresh vegetables on Farmgate Agrotrading Enterprise.
+                List your available produce, provide product details and make
+                it easier for interested buyers to discover your products.
+                Whether you operate on a small or large scale, our marketplace
+                gives you another channel to reach customers.
+            </p>
+            <a href="/vegetables/addnew" class="vegetable-text-link">
+                Upload your vegetables →
+            </a>
+        </div>
+
+        <div class="vegetable-audience-card">
+            <span class="vegetable-section-label">For buyers and businesses</span>
+            <h2>Looking for Fresh Vegetables?</h2>
+            <p>
+                Explore available listings from vegetable farmers and sellers.
+                Our platform is useful for households, market traders,
+                restaurants, caterers, retailers and event planners looking
+                for fresh produce or bulk supply opportunities.
+            </p>
+            <a href="#vegetable-products" class="vegetable-text-link">
+                Browse available products →
+            </a>
+        </div>
+    </section>
+
+    <!-- Commitment -->
+    <section class="vegetable-commitment">
+        <div class="vegetable-commitment-icon">🌿</div>
+        <div>
+            <h2>Connecting Farms to Consumers</h2>
+            <p>
+                Farmgate Agrotrading Enterprise is committed to making it easier
+                for agricultural producers and buyers to connect. We provide
+                an online marketplace where sellers can display their products
+                and buyers can discover available agricultural produce.
+                Buyers should confirm product quality, availability, pricing
+                and delivery arrangements directly with sellers before purchase.
+            </p>
+        </div>
+    </section>
+
+    <!-- Product listings -->
+    <section class="vegetable-listings" id="vegetable-products">
+        <div class="vegetable-listing-heading">
+            <div>
+                <span class="vegetable-section-label">Marketplace listings</span>
+                <h2>Available Vegetables for Sale</h2>
+                <p>Explore vegetable products listed by farmers and sellers.</p>
             </div>
-            <div class="general-content">
-              <%if(veggies.length === 0){%>
-            <div class="no-products">
-                <p>No product at the moment, please check back later</p>
+
+            <a href="/vegetables/addnew" class="vegetable-btn vegetable-btn-primary">
+                + Upload Product
+            </a>
+        </div>
+
+        <% if (!veggies || veggies.length === 0) { %>
+
+            <div class="vegetable-empty">
+                <div class="vegetable-empty-icon">🥬</div>
+                <h3>No vegetable listings available yet</h3>
+                <p>
+                    There are currently no products listed in this category.
+                    Please check back later or be the first to upload a product.
+                </p>
+                <a href="/vegetables/addnew" class="vegetable-btn vegetable-btn-primary">
+                    Add a Listing
+                </a>
             </div>
-        <%}else{%>
-            <%veggies.forEach(function(veg){%>
-                <div class="content">
-                    <a href="/vegetables/<%=veg._id%>">
-                        <img height="auto" width="100%" src="<%= veg.image[0].url%>" alt="a batch of farm fresh <%=veg.name%> for sell"/>
-                        <div class="content-desc">
-                            <h3><%=veg.name%></h3>
-                            <p><%=veg.description%></p>
-                            <p>currency: Naira</p>
-                          <p>price: =N=<%=veg.price%></p>
-                        </div>
-                        <button class="frontBtn">See more</button>
+
+        <% } else { %>
+
+            <div class="vegetable-product-grid">
+
+                <% veggies.forEach(function(veg) { %>
+
+                    <article class="vegetable-product-card">
+                        <a href="/vegetables/<%= veg._id %>" class="vegetable-product-link">
+
+                            <div class="vegetable-product-image">
+                                <% if (veg.image && veg.image.length > 0 && veg.image[0].url) { %>
+                                    <img
+                                        src="<%= veg.image[0].url %>"
+                                        alt="<%= veg.name %> for sale"
+                                        loading="lazy"
+                                    >
+                                <% } else { %>
+                                    <div class="vegetable-image-placeholder">
+                                        <span>🥬</span>
+                                        <p>Image unavailable</p>
+                                    </div>
+                                <% } %>
+                            </div>
+
+                            <div class="vegetable-product-details">
+                                <h3><%= veg.name %></h3>
+
+                                <p class="vegetable-product-description">
+                                    <%= veg.description %>
+                                </p>
+
+                                <div class="vegetable-product-price">
+                                    <span>Price</span>
+                                    <strong>
+                                        ₦<%= Number(veg.price || 0).toLocaleString("en-NG") %>
+                                    </strong>
+                                </div>
+
+                                <span class="vegetable-see-more">
+                                    View Product Details →
+                                </span>
+                            </div>
+
+                        </a>
+                    </article>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+            <nav class="vegetable-pagination" aria-label="Vegetable product pages">
+
+                <% if (currentPage > 1) { %>
+                    <a
+                        href="/vegetables?page=<%= currentPage - 1 %>"
+                        class="vegetable-page-btn"
+                    >
+                        ← Previous
                     </a>
-                    
-                </div>
-            <%})%>
-            <%}%>
-        </div>
-        
-                <div class="pagination">
-                  <% if (currentPage > 1) { %>
-                      <a href="/vegetables?page=<%= currentPage - 1 %>" class="page-btn">Previous</a>
-                  <% } %>
+                <% } %>
 
-                  <% for (let i = 1; i <= totalPages; i++) { %>
-                      <a href="/vegetables?page=<%= i %>" 
-                        class="page-number <%= i === currentPage ? 'active' : '' %>">
-                          <%= i %>
-                      </a>
-                  <% } %>
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a
+                        href="/vegetables?page=<%= i %>"
+                        class="vegetable-page-number <%= i === currentPage ? 'active' : '' %>"
+                        <%= i === currentPage ? 'aria-current="page"' : '' %>
+                    >
+                        <%= i %>
+                    </a>
+                <% } %>
 
-                  <% if (currentPage < totalPages) { %>
-                      <a href="/vegetables?page=<%= currentPage + 1 %>" class="page-btn">Next</a>
-                  <% } %>
-              </div>
-</div>
-<%- include("../partials/footer")%>
-    
+                <% if (currentPage < totalPages) { %>
+                    <a
+                        href="/vegetables?page=<%= currentPage + 1 %>"
+                        class="vegetable-page-btn"
+                    >
+                        Next →
+                    </a>
+                <% } %>
+
+            </nav>
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include("../partials/footer") %>
